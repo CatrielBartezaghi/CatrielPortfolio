@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, Database, Layers, Monitor, Server, Shield, Smartphone, Workflow } from 'lucide-react';
 import type { DiagramType, Language } from '@/data/portfolio';
+import { ProjectVisual } from '@/components/ProjectVisual';
 
 /* ------------------------------------------------------------------ */
 /*  Shared primitives                                                  */
@@ -316,6 +317,7 @@ function TallyNorthDiagram({ language }: { language: Language }) {
 /* ------------------------------------------------------------------ */
 
 const diagrams: Record<DiagramType, React.ComponentType<{ language: Language }>> = {
+  factory: ({ language }) => <ProjectVisual type='factory' language={language} />,
   traceability: TraceabilityDiagram,
   modernization: ModernizationDiagram,
   finance: CipaxDiagram,

@@ -6,12 +6,13 @@ export type Language = (typeof languages)[number];
 
 export const caseSlugs = [
   'industrial-traceability',
+  'engineering-factory',
   'erp-commercial-modernization',
   'financial-workflows',
   'tallynorth',
 ] as const;
 export type CaseSlug = (typeof caseSlugs)[number];
-export type DiagramType = 'traceability' | 'modernization' | 'finance' | 'cipax' | 'tallynorth';
+export type DiagramType = 'traceability' | 'modernization' | 'finance' | 'cipax' | 'tallynorth' | 'factory';
 
 export type CaseInitiative = {
   name: string;
@@ -41,6 +42,9 @@ export type CaseStudy = {
   initiatives?: CaseInitiative[];
   constraints: string[];
   decisions: string[];
+  decisionTitles?: string[];
+  relatedNote?: { title: string; text: string };
+  statusDate?: string;
   implementation: string[];
   quality: string[];
   results: string[];

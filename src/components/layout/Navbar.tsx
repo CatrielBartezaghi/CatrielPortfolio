@@ -1,33 +1,38 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import type { Language, PortfolioData } from '@/data/portfolio';
 
 export function Navbar({ data, language }: { data: PortfolioData; language: Language }) {
-  const otherLanguage = language === 'en' ? 'es' : 'en';
-
+  const pathname = usePathname();
+  const other = language === 'es' ? 'en' : 'es';
+  const otherPath = pathname.replace(/^\/(es|en)(?=\/|$)/, `/${other}`);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const links = [['work', data.nav.work], ['capabilities', data.nav.capabilities], ['experience', data.nav.experience], ['contact', data.nav.contact]];
+  useEffect(() => {
+    if (!open) return;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, [open]);
+  const close = () => setOpen(false);
   return (
-    <header className='fixed inset-x-0 top-0 z-50 border-b border-border bg-background/88 backdrop-blur-xl'>
-      <div className='mx-auto flex h-18 max-w-[1200px] items-center gap-3 px-4 sm:px-6'>
-        <Link href={`/${language}`} className='focus-ring flex min-w-0 items-center gap-3 rounded-md' aria-label={`${data.hero.name} home`}>
-          <span className='grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-primary/35 bg-primary-soft font-mono text-sm font-bold text-primary'>CB</span>
-          <span className='hidden truncate text-lg font-semibold tracking-tight sm:inline'>{data.hero.name}</span>
-        </Link>
-
-        <nav className='ml-auto hidden items-center gap-5 text-sm lg:flex' aria-label='Primary navigation'>
-          <a href={`/${language}#work`} className='focus-ring rounded text-text-secondary transition-colors hover:text-text-primary'>{data.nav.work}</a>
-          <a href={`/${language}#capabilities`} className='focus-ring rounded text-text-secondary transition-colors hover:text-text-primary'>{data.nav.capabilities}</a>
-          <a href={`/${language}#experience`} className='focus-ring rounded text-text-secondary transition-colors hover:text-text-primary'>{data.nav.experience}</a>
-          <a href={`/${language}#about`} className='focus-ring rounded text-text-secondary transition-colors hover:text-text-primary'>{data.nav.about}</a>
-        </nav>
-
-        <div className='ml-auto flex shrink-0 items-center gap-2 lg:ml-3'>
-          <Link href={`/${otherLanguage}`} hrefLang={otherLanguage} aria-label={data.languageToggle.label} className='focus-ring inline-flex h-9 items-center rounded-full border border-border bg-surface px-3 font-mono text-xs font-semibold text-text-secondary transition-colors hover:border-primary/60 hover:text-primary'>
-            {data.languageToggle.shortLabel}
-          </Link>
-          <a href={`/${language}#contact`} className='focus-ring inline-flex h-9 items-center rounded-full bg-primary px-3 text-sm font-semibold text-background transition-colors hover:bg-primary-hover sm:px-4'>
-            {data.nav.contact}
-          </a>
+    <header className='site-header'>
+      <div className='site-nav'>
+        <Link href={`/${language}`} className='site-brand' onClick={close} aria-label={`${data.hero.name} — ${language === 'es' ? 'Inicio' : 'Home'}`}><span>cb.</span><span>{data.hero.name}</span></Link>
+        <nav className='site-desktop-links' aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}>{links.slice(0, 3).map(([id, label]) => <Link key={id} href={`/${language}#${id}`}>{label}</Link>)}</nav>
+        <div className='site-actions'>
+          <Link className='site-resume' href={`/${language}/resume`} onClick={close}>{data.actions.resume}</Link>
+          <a className='site-language' href={otherPath} hrefLang={other} aria-label={data.languageToggle.label} onClick={event => { event.currentTarget.href = `${otherPath}${window.location.search}${window.location.hash}`; close(); }}>{other.toUpperCase()}</a>
+          <Link className='site-contact' href={`/${language}#contact`} onClick={close}>{data.nav.contact}<span aria-hidden='true'>↗</span></Link>
+          <button ref={toggle} className='site-menu-toggle' type='button' aria-label={language === 'es' ? (open ? 'Cerrar menú' : 'Abrir menú') : (open ? 'Close menu' : 'Open menu')} aria-expanded={open} aria-controls='mobile-navigation' onClick={() => setOpen(value => !value)}>{open ? <X size={21} aria-hidden='true' /> : <Menu size={21} aria-hidden='true' />}</button>
         </div>
       </div>
+      {open ? <nav className='site-mobile-links' id='mobile-navigation' aria-label={language === 'es' ? 'Navegación móvil' : 'Mobile navigation'}>{links.map(([id, label]) => <Link key={id} href={`/${language}#${id}`} onClick={close}>{label}<span aria-hidden='true'>↗</span></Link>)}<Link href={`/${language}/resume`} onClick={close}>{data.actions.resume}<span aria-hidden='true'>↗</span></Link></nav> : null}
     </header>
   );
 }

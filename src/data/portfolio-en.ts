@@ -1,22 +1,24 @@
+import { selectedCases } from '@/data/cases-selected';
+import { homeContent } from '@/data/home-content';
 import { casesEnA } from '@/data/cases-en-a';
 import { casesEnB } from '@/data/cases-en-b';
 import type { PortfolioData } from '@/data/portfolio';
 
 export const contentEn: PortfolioData = {
   meta: {
-    title: 'Catriel Bartezaghi | Backend-Focused Full Stack Developer',
+    title: 'Catriel Bartezaghi | Full Stack Software Engineer',
     description: 'Backend-focused Full Stack Developer experienced in multi-application industrial systems, business rules, data integrity, automated testing, and incremental modernization.',
     locale: 'en_US',
   },
   languageName: 'English',
   languageToggle: { label: 'View this page in Spanish', shortLabel: 'ES' },
-  nav: { work: 'Work', capabilities: 'Capabilities', experience: 'Experience', about: 'About', contact: 'Contact' },
+  nav: { work: 'Work', capabilities: 'How I work', experience: 'Experience', about: 'About', contact: 'Contact' },
   hero: {
     name: 'Catriel Bartezaghi',
     eyebrow: 'Software Engineer · Full stack developer',
-    headline: 'I build reliable software for critical operations',
-    subtitle: 'I turn complex workflows into maintainable systems, with a focus on business logic, data, integrations, testing, and CI/CD.',
-    supportingText: 'I currently evolve a multi-application industrial ERP spanning sales, production, inventory, and dispatch. I own the full delivery path: requirements discovery and definition, planning, design, implementation, and validation across PHP/MySQL and React, with automated testing and CI.',
+    headline: homeContent.en.headline.join(' '),
+    subtitle: homeContent.en.subtitle,
+    supportingText: homeContent.en.support,
     proofPoints: ['Business logic', 'Data modeling', 'Full development lifecycle'],
     imageAlt: 'Portrait of Catriel Bartezaghi',
   },
@@ -27,7 +29,7 @@ export const contentEn: PortfolioData = {
   projectsSection: {
     eyebrow: 'Selected work',
     title: 'Evidence from real engineering problems',
-    description: 'Four cases combining delivered work, systems under active development, and a personal product, with a focus on business rules, data, and integrations.',
+    description: homeContent.en.workIntro,
     featuredLabel: 'Featured case',
     evidenceLabel: 'What this demonstrates',
   },
@@ -37,7 +39,7 @@ export const contentEn: PortfolioData = {
     decisions: 'Key decisions', implementation: 'Implementation', quality: 'Quality and safeguards', result: 'Verified status and outcome',
     tradeoffs: 'Trade-offs and work in progress', stack: 'Technologies',
   },
-  caseStudies: [casesEnA[0], casesEnB[0], casesEnA[1], casesEnB[1]],
+  caseStudies: [...selectedCases.en, casesEnA[0], casesEnB[0]],
   capabilitiesSection: {
     eyebrow: 'Engineering capabilities',
     title: 'Capabilities connected to evidence',
@@ -105,7 +107,7 @@ export const contentEn: PortfolioData = {
     linkLabel: 'Read thesis PDF', link: '/catriel-bartezaghi-investment-decision-system-thesis.pdf',
   },
   contact: {
-    eyebrow: 'Contact', headline: 'Let us build reliable software for real business processes',
+    eyebrow: 'Contact', headline: homeContent.en.contactTitle,
     description: 'I am interested in backend-focused full stack opportunities involving business logic, data, integrations, automated quality, and end-to-end delivery.',
     email: 'catriel.barte@gmail.com',
     links: { linkedin: 'https://linkedin.com/in/catrielbartezaghi/', github: 'https://github.com/catrielbartezaghi', resume: '/catriel-bartezaghi-resume.pdf' },

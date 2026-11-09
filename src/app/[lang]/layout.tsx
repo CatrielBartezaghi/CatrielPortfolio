@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { getPortfolioContent, isLanguage, languages } from '@/data/portfolio';
 import '../globals.css';
+import '../cinematic-home.css';
 
 const siteUrl = 'https://catriel.dev';
 
