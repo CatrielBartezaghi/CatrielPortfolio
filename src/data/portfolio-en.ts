@@ -12,7 +12,7 @@ export const contentEn: PortfolioData = {
   },
   languageName: 'English',
   languageToggle: { label: 'View this page in Spanish', shortLabel: 'ES' },
-  nav: { work: 'Work', capabilities: 'How I work', experience: 'Experience', about: 'About', contact: 'Contact' },
+  nav: { work: 'Work', capabilities: 'How I work with AI', experience: 'Experience', about: 'About', contact: 'Contact' },
   hero: {
     name: 'Catriel Bartezaghi',
     eyebrow: 'Software Engineer · Full stack developer',
