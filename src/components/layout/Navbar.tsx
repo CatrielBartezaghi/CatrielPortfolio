@@ -14,7 +14,7 @@ export function Navbar({ data, language }: { data: PortfolioData; language: Lang
   const toggle = useRef<HTMLButtonElement>(null);
   const methodPath = `/${language}/how-i-work`;
   const methodLabel = language === 'es' ? 'Cómo trabajo' : 'How I work';
-  const links = [['work', data.nav.work], ['capabilities', data.nav.capabilities], ['experience', data.nav.experience], ['contact', data.nav.contact]];
+  const links = [['work', data.nav.work], ['experience', data.nav.experience], ['contact', data.nav.contact]];
   useEffect(() => {
     if (!open) return;
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
@@ -26,7 +26,7 @@ export function Navbar({ data, language }: { data: PortfolioData; language: Lang
     <header className='site-header'>
       <div className='site-nav'>
         <Link href={`/${language}`} className='site-brand' onClick={close} aria-label={`${data.hero.name} — ${language === 'es' ? 'Inicio' : 'Home'}`}><span>cb.</span><span>{data.hero.name}</span></Link>
-        <nav className='site-desktop-links' aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}><Link href={methodPath} aria-current={pathname === methodPath ? 'page' : undefined}>{methodLabel}</Link>{links.slice(0, 3).map(([id, label]) => <Link key={id} href={`/${language}#${id}`}>{label}</Link>)}</nav>
+        <nav className='site-desktop-links' aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}><Link href={methodPath} aria-current={pathname === methodPath ? 'page' : undefined}>{methodLabel}</Link>{links.slice(0, 2).map(([id, label]) => <Link key={id} href={`/${language}#${id}`}>{label}</Link>)}</nav>
         <div className='site-actions'>
           <Link className='site-resume' href={`/${language}/resume`} onClick={close}>{data.actions.resume}</Link>
           <a className='site-language' href={otherPath} hrefLang={other} aria-label={data.languageToggle.label} onClick={event => { event.currentTarget.href = `${otherPath}${window.location.search}${window.location.hash}`; close(); }}>{other.toUpperCase()}</a>
