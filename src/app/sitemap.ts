@@ -25,5 +25,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...homeRoutes, ...caseRoutes];
+  const methodRoutes: MetadataRoute.Sitemap = languages.map(language => ({
+    url: `${siteUrl}/${language}/how-i-work`,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    alternates: { languages: { en: `${siteUrl}/en/how-i-work`, es: `${siteUrl}/es/how-i-work` } },
+  }));
+
+  return [...homeRoutes, ...methodRoutes, ...caseRoutes];
 }
