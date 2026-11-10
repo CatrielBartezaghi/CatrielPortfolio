@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { getPortfolioContent, isLanguage, languages } from '@/data/portfolio';
 import '../globals.css';
 import '../cinematic-home.css';
+import '../editorial.css';
 
 const siteUrl = 'https://catriel.dev';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
+const editorial = Instrument_Serif({ variable: '--font-editorial', subsets: ['latin'], weight: '400', style: ['normal', 'italic'], display: 'swap' });
 
 export const dynamicParams = false;
 
@@ -52,8 +54,8 @@ export default async function LanguageLayout({ children, params }: Readonly<{ ch
   const data = getPortfolioContent(lang);
 
   return (
-    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} dark antialiased scroll-smooth`}>
-      <body className='min-h-full bg-background text-text-primary selection:bg-primary-soft selection:text-primary'>
+    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} ${editorial.variable} dark antialiased scroll-smooth`}>
+      <body className='editorial-site min-h-full bg-background text-text-primary selection:bg-primary-soft selection:text-primary'>
         <a className='skip-link' href='#main-content'>{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
         <Navbar data={data} language={lang} />
         <main id='main-content'>{children}</main>

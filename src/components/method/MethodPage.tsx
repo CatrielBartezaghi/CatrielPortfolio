@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, GitBranch } from 'lucide-react';
 import { MethodMap } from '@/components/method/MethodMap';
 import AnimatedContent from '@/components/react-bits/AnimatedContent';
+import { EditorialArtwork } from '@/components/EditorialArtwork';
 import { methodContent, methodResources, type MethodStage } from '@/data/method-content';
 import { getPortfolioContent, type Language } from '@/data/portfolio';
 import './method.css';
@@ -31,8 +32,9 @@ export function MethodPage({ language }: { language: Language }) {
   const portfolio = getPortfolioContent(language);
   const mapStages = content.stages.map(({ id, label }) => ({ id, label }));
   return (
-    <article className='method-page'>
+    <article className='method-page editorial-method'>
       <header className='method-hero method-container'>
+        <EditorialArtwork className='method-hero-art' />
         <p className='method-eyebrow'><span>Catriel Bartezaghi / Software Engineer</span><span>01 — {content.nav}</span></p>
         <h1>{content.title}</h1>
         <p className='method-subtitle'>{content.subtitle}</p>
