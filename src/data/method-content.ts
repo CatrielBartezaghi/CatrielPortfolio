@@ -30,7 +30,7 @@ type MethodContent = {
   labels: { question: string; work: string; agents: string; output: string; context: string; recreated: string; diagram: string };
   stages: MethodStage[];
   architecture: { title: string; text: string; nodes: string[]; caption: string; sample: Sample };
-  resources: { title: string; intro: string; workflow: string; engineering: string; engineeringNote: string; descriptions: string[] };
+  resources: { title: string; intro: string; workflow: string; engineering: string; engineeringNote: string; descriptions: Record<(typeof methodResources)[number], string> };
   closing: { title: string; intro: string; erp: string; erpText: string; factory: string; factoryText: string; contact: string; resume: string };
 };
 
@@ -131,7 +131,19 @@ const es: MethodContent = {
     title: 'Referencias de mi flujo de desarrollo',
     intro: 'Uso skills para estructurar el trabajo con agentes y las adapto al contexto y las convenciones de cada proyecto. Estos enlaces llevan a las referencias originales; las muestras de esta página son recreaciones para explicar mi método.',
     workflow: 'Flujo principal', engineering: 'Ingeniería y evolución del proyecto', engineeringNote: 'Recursos según la necesidad del trabajo; no son una secuencia obligatoria.',
-    descriptions: ['Cuestionar la idea y registrar decisiones.', 'Convertir los acuerdos en una especificación.', 'Dividir el alcance en entregas con dependencias.', 'Implementar lo definido y comprobar el cambio.', 'Revisar el cambio contra la especificación y los estándares.', 'Revisar la sesión y proponer mejoras para el proyecto.', 'Detectar oportunidades de refactor para mejorar estructura y capacidad de prueba.', 'Investigar fallos a partir de una reproducción verificable.', 'Convertir incidencias abiertas en trabajo definido y abordable.', 'Preparar scripts que guíen configuraciones con intervención humana.', 'Coordinar una especificación mediante tickets y agentes en paralelo.'],
+    descriptions: {
+      'grill-with-docs': 'Cuestionar la idea y registrar decisiones.',
+      'to-spec': 'Convertir los acuerdos en una especificación.',
+      'to-tickets': 'Dividir el alcance en entregas con dependencias.',
+      implement: 'Implementar lo definido y comprobar el cambio.',
+      'code-review': 'Revisar el cambio contra la especificación y los estándares.',
+      retro: 'Revisar la sesión y proponer mejoras para el proyecto.',
+      'improve-codebase-architecture': 'Detectar oportunidades de refactor para mejorar estructura y capacidad de prueba.',
+      'diagnosing-bugs': 'Investigar fallos a partir de una reproducción verificable.',
+      triage: 'Convertir incidencias abiertas en trabajo definido y abordable.',
+      wizard: 'Preparar scripts que guíen configuraciones con intervención humana.',
+      'implement-spec': 'Coordinar una especificación mediante tickets y agentes en paralelo.',
+    },
   },
   closing: {
     title: 'Del método al trabajo concreto', intro: 'El método orienta mis decisiones. Los casos muestran contribuciones, evidencia y el estado real de cada iniciativa.',
@@ -234,7 +246,19 @@ const en: MethodContent = {
     title: 'References for my development workflow',
     intro: 'I use skills to structure work with agents and adapt them to each project’s context and conventions. These links lead to the original references; the examples on this page are recreations to explain my method.',
     workflow: 'Main workflow', engineering: 'Engineering and project evolution', engineeringNote: 'Resources for different needs, rather than a mandatory sequence.',
-    descriptions: ['Challenge the idea and record decisions.', 'Turn agreements into a specification.', 'Break scope into deliveries with dependencies.', 'Implement the agreed scope and verify the change.', 'Review the change against the specification and standards.', 'Review the session and suggest project improvements.', 'Find refactoring opportunities to improve structure and testability.', 'Investigate failures from a verifiable reproduction.', 'Turn open issues into defined, actionable work.', 'Prepare scripts that guide setup requiring human involvement.', 'Coordinate a specification through tickets and parallel agents.'],
+    descriptions: {
+      'grill-with-docs': 'Challenge the idea and record decisions.',
+      'to-spec': 'Turn agreements into a specification.',
+      'to-tickets': 'Break scope into deliveries with dependencies.',
+      implement: 'Implement the agreed scope and verify the change.',
+      'code-review': 'Review the change against the specification and standards.',
+      retro: 'Review the session and suggest project improvements.',
+      'improve-codebase-architecture': 'Find refactoring opportunities to improve structure and testability.',
+      'diagnosing-bugs': 'Investigate failures from a verifiable reproduction.',
+      triage: 'Turn open issues into defined, actionable work.',
+      wizard: 'Prepare scripts that guide setup requiring human involvement.',
+      'implement-spec': 'Coordinate a specification through tickets and parallel agents.',
+    },
   },
   closing: {
     title: 'From method to concrete work', intro: 'The method guides my decisions. The cases show contributions, evidence and the actual status of each initiative.',

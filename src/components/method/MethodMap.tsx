@@ -14,7 +14,12 @@ export function MethodMap({ title, stages }: { title: string; stages: { id: Meth
       frame = 0;
       // On narrow layouts the map sits below the fixed site navigation.
       const map = navigation.current?.getBoundingClientRect();
-      const threshold = window.matchMedia('(max-width: 900px)').matches && map ? Math.max(210, map.bottom + 28) : 150;
+      const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const scrollMargin = sections[0] ? parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0 : 0;
+      const anchorOffset = scrollPadding + scrollMargin;
+      const threshold = window.matchMedia('(max-width: 900px)').matches && map
+        ? Math.max(anchorOffset + 2, map.bottom + 28)
+        : Math.max(150, anchorOffset + 2);
       let active = stages[0].id;
       sections.forEach((section, index) => {
         if (section && section.getBoundingClientRect().top <= threshold) active = stages[index].id;
