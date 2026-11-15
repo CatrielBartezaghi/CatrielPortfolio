@@ -7,7 +7,6 @@
  * Portfolio: keeps word splitting and scrubbed reveal; narrows the effect to
  * readable color painting, adds a pinned panel, semantic text and static fallbacks.
  */
-import { ArrowDown } from 'lucide-react';
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -21,12 +20,10 @@ const copy = {
   es: {
     label: 'El criterio guía el proceso',
     text: 'Entender el problema. Tomar decisiones con criterio. Dar contexto a los agentes. Desarrollar, revisar y validar. Responder por el resultado.',
-    hint: 'Seguí bajando',
   },
   en: {
     label: 'Judgment guides the process',
     text: 'Understand the problem. Make informed decisions. Give agents the context they need. Develop, review and validate. Take responsibility for the result.',
-    hint: 'Keep scrolling',
   },
 };
 
@@ -83,7 +80,6 @@ export function ScrollStatement({ language }: { language: Language }) {
               ? <span className='inline-block' data-piece key={index}>{word}</span>
               : word)}</span>
           </p>
-          <span className='scroll-statement-hint' aria-hidden='true'>{content.hint}<ArrowDown size={14} /></span>
           <div className='scroll-statement-line' aria-hidden='true'><span /></div>
         </div>
       </div>
