@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, Boxes, Factory, ShoppingBag } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Boxes, Factory, Truck } from 'lucide-react';
+import AnimatedContent from '@/components/react-bits/AnimatedContent';
 import SplitText from '@/components/react-bits/SplitText';
 import { ContactLinks } from '@/components/ContactLinks';
 import ScrollFloat from '@/components/react-bits/ScrollFloat';
@@ -68,7 +69,7 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
         <figure className='hp-erp-flow'>
           <p className='erp-flow-heading'>{positioning.erpFlowTitle}</p>
           <ol>{positioning.erpFlow.map((item, index) => {
-            const Icon = [Factory, Boxes, ShoppingBag][index];
+            const Icon = [Factory, Boxes, Truck][index];
             return <li key={item.title}><div className='erp-area-top'><Icon size={25} strokeWidth={1.5} aria-hidden='true' /><small>0{index + 1}</small></div><h3>{item.title}</h3><p>{item.detail}</p><span className='erp-area-output'>{item.output}</span></li>;
           })}</ol>
           <figcaption>{positioning.erpCaption}</figcaption>
@@ -88,7 +89,15 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
           <header className='job-header'><div><h3><a href={job.companyUrl} target='_blank' rel='noreferrer'>{job.company}<ArrowUpRight size={21} aria-hidden='true' /><span className='sr-only'>, {data.actions.openExternal}</span></a></h3><p className='vh-job-role'>{job.role}</p></div><span className='job-period'>{job.year}</span></header>
           <div className='job-body'><p className='vh-job-description'>{job.summary}</p><ul className='vh-job-highlights'>{job.bullets.map(text => <li key={text}>{text}</li>)}</ul></div>
         </article>)}</div>
-        <div className='vh-stack' aria-label={positioning.stackLabel}>{positioning.stack.map(group => <div key={group.label}><h3>{group.label}</h3><p>{group.value}</p></div>)}</div>
+        <section className='hp-toolkit' aria-labelledby='toolkit-heading'>
+          <h3 id='toolkit-heading' className='vh-eyebrow'>{positioning.stackLabel}</h3>
+          <AnimatedContent className='hp-toolkit-grid' distance={18} duration={0.6} stagger={0.09} animateOpacity={false}>
+            {positioning.stack.map(group => <article key={group.label}>
+              <h4>{group.label}</h4><p>{group.text}</p>
+              <ul>{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+            </article>)}
+          </AnimatedContent>
+        </section>
         <div className='vh-background' id='about'>
           <div><p className='vh-eyebrow'>{positioning.educationLabel}</p><h3>{copy.education}</h3><p>{copy.educationMeta}</p></div>
         </div>

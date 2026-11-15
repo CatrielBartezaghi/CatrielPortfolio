@@ -5,8 +5,8 @@ import type { PortfolioData } from '@/data/portfolio';
 
 export const contentEs: PortfolioData = {
   "meta": {
-    "title": "Catriel Bartezaghi | Ingeniero de software · ERP y lácteas",
-    "description": "Ingeniero en Informática con experiencia en ERP para la industria láctea: producción, trazabilidad, stock y ventas. Desarrollo full stack con PHP, React e IA.",
+    "title": "Catriel Bartezaghi | Ingeniero de software · Full Stack",
+    "description": "Ingeniero en Informática. Desarrollo de software de principio a fin: análisis, diseño, implementación, validación y evolución. Experiencia en ERP e IA.",
     "locale": "es_AR"
   },
   "languageToggle": {
@@ -20,7 +20,7 @@ export const contentEs: PortfolioData = {
   },
   "hero": {
     "name": "Catriel Bartezaghi",
-    "eyebrow": "Ingeniero de software · Full Stack / Backend",
+    "eyebrow": "Ingeniero de software",
     "headline": "Full stack. Foco backend.",
     "proofPoints": [
       "ERP para la industria láctea",
@@ -53,10 +53,11 @@ export const contentEs: PortfolioData = {
       "role": "Desarrollador Full Stack",
       "company": "Serfe",
       "companyUrl": "https://www.serfe.com/",
-      "summary": "Desarrollo del ERP y los sistemas conectados de Cassini y Cesaratto, una empresa láctea productora de quesos, como parte del equipo de Serfe.",
+      "summary": "Desarrollo y evolución de un ERP de varias aplicaciones para una empresa láctea productora de quesos, como parte del equipo de Serfe.",
       "bullets": [
         "Procesos de producción, trazabilidad por lotes, inventario, ventas y expedición.",
-        "Planificación y coordinación técnica de frentes de trabajo.",
+        "Análisis con el cliente, diseño de datos y flujos, planificación y coordinación técnica de entregas.",
+        "Pruebas automatizadas y controles de integración para evolucionar un sistema en operación.",
         "Colaboración diaria en inglés con un equipo internacional en un proyecto web B2B."
       ]
     },
@@ -67,8 +68,9 @@ export const contentEs: PortfolioData = {
       "companyUrl": "https://cipax.dev/",
       "summary": "Desarrollo de módulos de punta a punta en cinco plataformas Laravel para gestión financiera, eventos y acompañamiento comunitario.",
       "bullets": [
-        "Reglas de negocio, permisos e integraciones.",
-        "Flujos financieros y generación de contenido con IA y revisión humana."
+        "Modelado de datos, reglas de negocio, permisos e interfaces para módulos completos.",
+        "Flujos financieros con transacciones y validaciones para mantener operaciones consistentes.",
+        "Integración de IA para generar contenido multidioma, con caché, manejo de fallos y revisión humana."
       ]
     }
   ],

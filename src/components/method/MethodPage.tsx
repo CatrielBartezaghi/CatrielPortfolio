@@ -30,14 +30,8 @@ export function MethodPage({ language }: { language: Language }) {
         <div className='method-conviction-copy'><p>{content.philosophy.text}</p><p>{content.philosophy.principle}</p></div>
       </section>
 
-      <MethodJourney language={language} stages={content.stages} content={content.journey} />
-
-      <section className='method-continuity method-container' aria-labelledby='method-continuity-title'>
-        <div className='method-continuity-heading'>
-          <p className='method-eyebrow'>{content.context.label}</p>
-          <h2 id='method-continuity-title'>{content.context.title}</h2>
-        </div>
-        <div className='method-continuity-copy'>
+      <MethodJourney language={language} stages={content.stages} content={content.journey}>
+        <div className='method-journey-follow-up method-container'>
           <p>{content.context.text}</p>
           <details className='method-disclosure'>
             <summary>{content.context.samplesLabel}<Plus size={18} aria-hidden='true' /></summary>
@@ -47,7 +41,7 @@ export function MethodPage({ language }: { language: Language }) {
             </div>
           </details>
         </div>
-      </section>
+      </MethodJourney>
 
       <section id='evidence' className='method-evidence method-container' aria-labelledby='evidence-title'>
         <p className='method-eyebrow'>{content.closing.label}</p>

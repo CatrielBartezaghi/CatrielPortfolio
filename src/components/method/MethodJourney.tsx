@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CornerDownRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -14,7 +14,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type JourneyCopy = (typeof methodContent)[Language]['journey'];
 
-export function MethodJourney({ stages, content }: { language: Language; stages: MethodStage[]; content: JourneyCopy }) {
+export function MethodJourney({ stages, content, children }: { language: Language; stages: MethodStage[]; content: JourneyCopy; children?: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLOListElement>(null);
@@ -135,6 +135,7 @@ export function MethodJourney({ stages, content }: { language: Language; stages:
         </div>
         <p className='method-journey-loop'><CornerDownRight size={16} aria-hidden='true' />{content.loop}</p>
       </div>
+      {children}
     </section>
   );
 }

@@ -5,7 +5,7 @@ type HomePositioning = {
   subtitle: string;
   facts: string[];
   stackLabel: string;
-  stack: { label: string; value: string }[];
+  stack: { label: string; text: string; tools: string[] }[];
   educationLabel: string;
   methodLabel: string;
   methodTitle: string;
@@ -28,12 +28,13 @@ type HomePositioning = {
 export const homePositioning: Record<Language, HomePositioning> = {
   es: {
     headline: ['Del problema de negocio', 'a software que funciona.'],
-    subtitle: 'Soy ingeniero en Informática y desarrollador full stack con foco backend. Trabajo en el ERP y los sistemas de ventas de una empresa láctea que produce quesos. Combino conocimiento del negocio y criterio técnico con agentes de IA para desarrollar y validar soluciones.',
+    subtitle: 'Soy ingeniero en Informática. Trabajo en todo el proceso de desarrollo de software: entender el negocio, diseñar la solución, desarrollarla, validarla y hacerla evolucionar. Combino criterio técnico y agentes de IA en cada etapa.',
     facts: ['Ingeniero en Informática', 'Santa Fe, Argentina', 'Inglés C1'],
-    stackLabel: 'Tecnologías en contexto',
+    stackLabel: 'Herramientas en la práctica',
     stack: [
-      { label: 'Experiencia profesional', value: 'PHP · Laravel · MySQL · PostgreSQL · JavaScript · React' },
-      { label: 'Calidad y entrega', value: 'PHPUnit · Pruebas de integración · GitLab CI · Docker' },
+      { label: 'Backend y datos', text: 'Modelar reglas de negocio, cuidar la consistencia e integrar sistemas.', tools: ['PHP / Laravel', 'SQL', 'Python / FastAPI'] },
+      { label: 'Interfaces', text: 'Convertir procesos complejos en herramientas que se puedan usar.', tools: ['React / Next.js', 'TypeScript', 'JavaScript'] },
+      { label: 'Pruebas y entrega', text: 'Comprobar el comportamiento y detectar errores antes de integrar.', tools: ['PHPUnit', 'GitLab CI', 'Docker'] },
     ],
     educationLabel: 'Formación',
     methodLabel: 'Cómo trabajo',
@@ -42,15 +43,15 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodLink: 'Cómo desarrollo software en la era de la IA',
     erpLabel: 'Trabajo profesional · Serfe',
     erpTitle: 'Software para\nla industria láctea.',
-    erpIntro: 'A través de Serfe, desarrollo y evoluciono el ERP interno de Cassini y Cesaratto, una empresa láctea productora de quesos. El sistema conecta producción, trazabilidad por lotes, inventario, expedición y las aplicaciones que usan los vendedores.',
-    erpRole: 'Soy responsable del desarrollo completo de las soluciones que llevo adelante: análisis de reglas de negocio, diseño de datos e interfaces, implementación, pruebas y entrega. Trabajo dentro del equipo de Serfe sobre un ERP en operación.',
-    erpFlowTitle: 'Qué conecta el sistema',
+    erpIntro: 'A través de Serfe, desarrollo y evoluciono un ERP para una empresa láctea productora de quesos. Es un conjunto de aplicaciones que conectan producción, trazabilidad por lotes, inventario, expedición y gestión comercial.',
+    erpRole: 'Soy responsable del desarrollo completo de las soluciones que llevo adelante: análisis de reglas de negocio, diseño de datos e interfaces, implementación, pruebas y entrega.',
+    erpFlowTitle: 'Procesos conectados entre aplicaciones',
     erpFlow: [
       { title: 'Producción', detail: 'Qué se fabrica, con qué insumos y a qué lote pertenece.', output: 'Órdenes · Insumos · Lotes' },
       { title: 'Inventario', detail: 'Qué existencias hay y cómo cambian con cada movimiento.', output: 'Stock · Movimientos · Trazabilidad' },
-      { title: 'Ventas', detail: 'Qué se pide, qué está disponible y qué se entrega.', output: 'Pedidos · Disponibilidad · Entregas' },
+      { title: 'Expedición', detail: 'Cómo preparar cada pedido y comprobar lo que sale.', output: 'Picking · Lotes · Entregas' },
     ],
-    erpCaption: 'Áreas de un mismo ERP: los cambios en una pueden afectar a las demás. Esquema conceptual, sin datos operativos.',
+    erpCaption: 'Una misma operación atraviesa varias aplicaciones: una producción modifica existencias y una entrega necesita validar el stock por lote.',
     evidence: [
       { slug: 'industrial-traceability', label: '01 / Evolución del ERP', title: 'Conectar producción, lotes y stock.', text: 'Analizo las reglas con el cliente, diseño e implemento cambios y preparo pruebas de integración para comprobar sus efectos sobre los datos.', status: 'Entregas por etapas · Activación integral en curso', link: 'Ver decisiones y pruebas de Trazabilidad' },
       { slug: 'engineering-factory', label: '02 / Otra iniciativa: mejorar el proceso', title: 'Factory: automatizar parte del trabajo.', text: 'Impulso y diseño una herramienta para preparar contexto y coordinar implementación, revisión y pruebas con agentes. Los pilotos exploran este flujo; las decisiones y la validación siguen bajo responsabilidad humana.', status: 'Beta local · Pilotos reales', link: 'Conocer Factory' },
@@ -62,16 +63,17 @@ export const homePositioning: Record<Language, HomePositioning> = {
       { slug: 'tallynorth', title: 'TallyNorth · Proyecto propio', text: 'Finanzas personales con Next.js, TypeScript, FastAPI y PostgreSQL. Caso y repositorio público.' },
     ],
     experienceTitle: 'Experiencia en\nsistemas de negocio.',
-    contactText: 'Me interesa seguir desarrollando ERP y sistemas de negocio, especialmente en empresas lácteas, combinando experiencia en sus procesos con desarrollo asistido por IA.',
+    contactText: 'Si te interesa lo que hago, hablemos.',
   },
   en: {
     headline: ['From business problems', 'to working software.'],
-    subtitle: 'I’m a software engineer and backend-focused full stack developer. I work on the ERP and sales systems of a dairy and cheese manufacturer. I combine business knowledge and engineering judgment with AI agents to build and validate solutions.',
+    subtitle: 'I’m a software engineer. I work across the entire software development process: understanding the business, designing the solution, building it, validating it and helping it evolve. I combine engineering judgment and AI agents at every stage.',
     facts: ['Software Engineering degree', 'Santa Fe, Argentina', 'English C1'],
-    stackLabel: 'Technology in context',
+    stackLabel: 'Tools in practice',
     stack: [
-      { label: 'Professional experience', value: 'PHP · Laravel · MySQL · PostgreSQL · JavaScript · React' },
-      { label: 'Quality and delivery', value: 'PHPUnit · Integration tests · GitLab CI · Docker' },
+      { label: 'Backend and data', text: 'Model business rules, maintain consistency and connect systems.', tools: ['PHP / Laravel', 'SQL', 'Python / FastAPI'] },
+      { label: 'Interfaces', text: 'Turn complex processes into tools people can use.', tools: ['React / Next.js', 'TypeScript', 'JavaScript'] },
+      { label: 'Testing and delivery', text: 'Verify behavior and catch errors before integration.', tools: ['PHPUnit', 'GitLab CI', 'Docker'] },
     ],
     educationLabel: 'Education',
     methodLabel: 'How I work',
@@ -80,15 +82,15 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodLink: 'How I develop software in the AI era',
     erpLabel: 'Professional work · Serfe',
     erpTitle: 'Software for\nthe dairy industry.',
-    erpIntro: 'Through Serfe, I develop and evolve the internal ERP for Cassini y Cesaratto, a dairy and cheese manufacturer. The system connects production, batch traceability, inventory, dispatch and the applications used by salespeople.',
-    erpRole: 'I own the full development of the solutions I lead: business rules, data and interface design, implementation, testing and delivery. I work within the Serfe team on an ERP that is already in operation.',
-    erpFlowTitle: 'What the system connects',
+    erpIntro: 'Through Serfe, I develop and evolve an ERP for a dairy and cheese manufacturer. It is a set of applications connecting production, batch traceability, inventory, dispatch and commercial operations.',
+    erpRole: 'I own the full development of the solutions I lead: business rules, data and interface design, implementation, testing and delivery.',
+    erpFlowTitle: 'Processes connected across applications',
     erpFlow: [
       { title: 'Production', detail: 'What is made, which materials it uses and which batch it belongs to.', output: 'Orders · Materials · Batches' },
       { title: 'Inventory', detail: 'What is in stock and how each movement changes it.', output: 'Stock · Movements · Traceability' },
-      { title: 'Sales', detail: 'What is ordered, what is available and what gets delivered.', output: 'Orders · Availability · Deliveries' },
+      { title: 'Dispatch', detail: 'How each order is prepared and checked before it leaves.', output: 'Picking · Batches · Deliveries' },
     ],
-    erpCaption: 'Areas within one ERP: changes in one can affect the others. Conceptual overview, no operational data.',
+    erpCaption: 'A single operation spans several applications: production changes inventory, and a delivery needs stock checks by batch.',
     evidence: [
       { slug: 'industrial-traceability', label: '01 / Evolving the ERP', title: 'Connect production, batches and inventory.', text: 'I clarify rules with the client, design and implement changes, and prepare integration tests to verify their effects on data.', status: 'Staged delivery · Full operational rollout in progress', link: 'Explore Traceability decisions and tests' },
       { slug: 'engineering-factory', label: '02 / A separate initiative: improving the process', title: 'Factory: automate parts of the work.', text: 'I drive and design a tool that prepares context and coordinates implementation, review and testing with agents. Pilots explore this workflow; decisions and validation remain a human responsibility.', status: 'Local beta · Real pilots', link: 'Explore Factory' },
@@ -100,6 +102,6 @@ export const homePositioning: Record<Language, HomePositioning> = {
       { slug: 'tallynorth', title: 'TallyNorth · Personal project', text: 'Personal finance with Next.js, TypeScript, FastAPI and PostgreSQL. Case study and public repository.' },
     ],
     experienceTitle: 'Experience in\nbusiness systems.',
-    contactText: 'I’m interested in continuing to build ERP and business systems, especially for dairy companies, combining experience in their processes with AI-assisted development.',
+    contactText: 'Interested in what I do? Let’s talk.',
   },
 };

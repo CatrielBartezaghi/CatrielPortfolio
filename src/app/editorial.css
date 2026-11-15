@@ -37,8 +37,10 @@
 .editorial-site .site-header a:hover { color:var(--ed-accent); }
 .editorial-site .site-mobile-links { background:var(--ed-bg); }
 .editorial-site a:focus-visible,.editorial-site button:focus-visible,.editorial-site summary:focus-visible { outline:2px solid var(--ed-accent); outline-offset:5px; }
-.editorial-site > footer { background:var(--ed-bg); border:0; }
+.editorial-site > footer { background:var(--ed-warm-surface); border:0; }
 .editorial-site > footer > div { max-width:1480px; padding-inline:6vw; font-size:.68rem; }
+.editorial-site > footer p { color:var(--ed-subtle); }
+.editorial-site > footer a { color:var(--ed-muted); }
 .editorial-site > footer a:hover { color:var(--ed-accent); }
 .editorial-artwork { position:relative; width:100%; height:100%; overflow:hidden; background:linear-gradient(135deg,var(--ed-bg) 10%,#57432e 35%,#b88e5c 60%,var(--ed-accent) 77%,var(--ed-paper)); }
 .editorial-artwork-lines { position:absolute; inset:0; pointer-events:none; }
@@ -183,4 +185,4 @@
 @media(prefers-reduced-motion:reduce) { .editorial-artwork-lines { transform:none; } }
 @media print { .editorial-artwork,.editorial-hero-art { display:none; } }
 /* Keep the shared field visible through every editorial page. */
-.editorial-site .editorial-home,.editorial-site .editorial-method,.editorial-site .editorial-case,.editorial-site > footer { background:transparent; }
+.editorial-site .editorial-home,.editorial-site .editorial-method,.editorial-site .editorial-case { background:transparent; }

@@ -22,7 +22,7 @@ type MethodContent = {
   philosophy: { label: string; title: string; emphasis: string; text: string; principle: string };
   journey: { label: string; title: string; loop: string; skip: string; previous: string; next: string; hint: string; touchHint: string; goTo: string };
   stages: MethodStage[];
-  context: { label: string; title: string; text: string; samplesLabel: string; recreated: string; samples: MethodSample[] };
+  context: { text: string; samplesLabel: string; recreated: string; samples: MethodSample[] };
   resources: { title: string; intro: string; groups: { title: string; items: { slug: string; text: string }[] }[] };
   closing: { label: string; title: string; intro: string; erp: string; erpText: string; factory: string; factoryText: string; contact: string; resume: string };
 };
@@ -35,7 +35,7 @@ const es: MethodContent = {
   start: 'Recorrer el proceso', evidence: 'Ver el trabajo concreto',
   philosophy: {
     label: '01 / El criterio detrás del código', title: 'La ingeniería de software importa', emphasis: 'más que nunca.',
-    text: 'Generar código es cada vez más fácil. Decidir qué construir, cómo encaja en el negocio y qué arquitectura lo sostiene exige criterio. Ahí concentro buena parte de mi trabajo.',
+    text: 'Generar código es cada vez más fácil. Decidir qué construir, cómo encaja en el negocio y qué arquitectura lo sostiene exige criterio. Mi trabajo es convertir esas decisiones en una solución que funcione.',
     principle: 'Planificar es resolver a tiempo: cuestionar supuestos, acordar requerimientos y definir cómo comprobarlos. Así doy dirección a la implementación y reduzco el retrabajo.',
   },
   journey: {
@@ -52,8 +52,7 @@ const es: MethodContent = {
     { id: 'validation', label: 'Validación', title: 'La entrega se demuestra.', description: 'Contrasto el resultado con lo acordado, ejecuto pruebas y verifico el recorrido. Documento lo comprobado y lo pendiente; incorporo lo aprendido al proyecto.', output: 'Evidencia y estado de entrega' },
   ],
   context: {
-    label: 'Retroalimentación continua', title: 'Cada intervención mejora el próximo cambio.',
-    text: 'Cuando intervengo para corregir un error o un desvío del proceso, convierto lo aprendido en reglas, documentación y skills del repositorio. También ajusto la arquitectura cuando hace falta. Ese contexto alimenta los próximos tickets y guía a los agentes para evitar repetir los mismos errores.',
+    text: 'Lo que aprendo al corregir un error o ajustar el proceso queda en reglas, documentación y skills del repositorio. Reviso la arquitectura cuando hace falta. Así, los próximos tickets y agentes parten de un contexto mejor, que ayuda a evitar los mismos errores.',
     samplesLabel: 'Ver cómo lo concreto', recreated: 'Muestras recreadas para ilustrar el método',
     samples: [
       { title: 'Especificación', lines: [{ label: 'Comportamiento', text: 'Una persona con permiso puede confirmar una solicitud pendiente.' }, { label: 'Aceptación', text: 'Sin permiso, se rechaza la operación y se conserva el estado anterior. Comprobar ambos recorridos.' }] },
@@ -84,7 +83,7 @@ const en: MethodContent = {
   start: 'Explore the process', evidence: 'See the actual work',
   philosophy: {
     label: '01 / The judgment behind the code', title: 'Software engineering matters', emphasis: 'more than ever.',
-    text: 'Generating code keeps getting easier. Deciding what to build, how it fits the business and which architecture supports it takes judgment. That is where I focus much of my work.',
+    text: 'Generating code keeps getting easier. Deciding what to build, how it fits the business and which architecture supports it takes judgment. My work is turning those decisions into a solution that works.',
     principle: 'Planning means resolving questions early: challenging assumptions, agreeing on requirements and defining how to verify them. It gives implementation direction and reduces rework.',
   },
   journey: {
@@ -101,8 +100,7 @@ const en: MethodContent = {
     { id: 'validation', label: 'Validation', title: 'Delivery needs evidence.', description: 'I check the result against the agreement, run tests and verify the user journey. I record what is verified and pending, and feed the learning back into the project.', output: 'Evidence and delivery status' },
   ],
   context: {
-    label: 'Continuous feedback', title: 'Each intervention improves the next change.',
-    text: 'When I step in to correct an error or a process deviation, I turn what I learn into repository rules, documentation and skills. I also adjust the architecture when needed. That context informs upcoming tickets and guides agents to avoid repeating the same mistakes.',
+    text: 'What I learn from correcting an error or adjusting the process becomes repository rules, documentation and skills. I revisit the architecture when needed. This gives upcoming tickets and agents better context and helps avoid repeating the same mistakes.',
     samplesLabel: 'See concrete examples', recreated: 'Recreated samples illustrating the method',
     samples: [
       { title: 'Specification', lines: [{ label: 'Behaviour', text: 'A person with permission can confirm a pending request.' }, { label: 'Acceptance', text: 'Without permission, reject the operation and preserve the previous state. Check both journeys.' }] },

@@ -1,14 +1,14 @@
 # Posicionamiento en buscadores y asistentes de IA
 
-Actualizado: 14 de noviembre de 2026.
+Actualizado: 15 de noviembre de 2026.
 
 ## Perfil objetivo
 
 Catriel Bartezaghi: ingeniero en Informática y desarrollador full stack con foco backend, experiencia en ERP de la industria láctea y desarrollo de software asistido por IA. La experiencia de negocio comprende producción de quesos, recetas, trazabilidad por lotes, inventario, ventas y expedición.
 
-El público prioritario son responsables de tecnología y selección de empresas lácteas, además de equipos que desarrollen software para ese sector. La experiencia también es aplicable a otros sistemas de negocio. PHP, Laravel, SQL y React permiten encontrar el perfil por tecnologías concretas.
+El público incluye clientes que necesitan desarrollo a medida y equipos que buscan un ingeniero de software. La portada presenta ese servicio y la responsabilidad desde la definición hasta la entrega. El conocimiento del sector lácteo se demuestra en la experiencia y en los casos, con aplicaciones a otros sistemas de negocio. PHP, Laravel, SQL y React siguen disponibles para búsquedas por tecnologías concretas.
 
-Cassini y Cesaratto es el cliente industrial; Serfe es el empleador. Mantener esta distinción en todo el contenido. El uso de agentes de IA acredita una práctica de desarrollo de software; no se presenta como experiencia profesional en investigación o entrenamiento de modelos.
+El cliente industrial se presenta únicamente como una empresa láctea productora de quesos; su nombre no se publica. Serfe es el empleador. Mantener esta distinción también en los casos, metadata y datos estructurados. El uso de agentes de IA acredita una práctica de desarrollo de software; no se presenta como experiencia profesional en investigación o entrenamiento de modelos.
 
 ## Búsquedas a las que orientar el contenido
 
@@ -24,7 +24,7 @@ Estas consultas son hipótesis basadas en la experiencia y el objetivo profesion
 | Buscar en inglés | dairy ERP software engineer; PHP developer dairy industry; dairy software engineer AI-assisted development | `/en` y casos en inglés |
 | Encontrar a la persona | Catriel Bartezaghi; Catriel Bartezaghi ERP; Catriel Bartezaghi CV | portada y CV en ambos idiomas |
 
-El contenido describe trabajo profesional y disponibilidad para oportunidades. Las búsquedas genéricas de software lácteo también pueden atraer compradores de productos ERP; por eso los títulos y las introducciones identifican a Catriel como ingeniero y desarrollador.
+El contenido describe trabajo profesional, servicios para proyectos específicos y disponibilidad para incorporarse a un equipo. Las búsquedas genéricas de software lácteo también pueden atraer compradores de productos ERP; por eso los títulos y las introducciones identifican a Catriel como ingeniero y desarrollador.
 
 ## Implementación
 

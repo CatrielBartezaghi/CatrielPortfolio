@@ -1,6 +1,6 @@
 # Catriel Bartezaghi — Portfolio
 
-Portfolio bilingüe ES/EN orientado a selección de perfiles de Software Engineering, Full Stack y Backend. Presenta tres casos profesionales, experiencia resumida y acceso opcional a decisiones técnicas, Factory y TallyNorth.
+Portfolio bilingüe ES/EN para presentar servicios de desarrollo a medida y experiencia en Software Engineering, Full Stack y Backend. La portada conecta el problema del cliente con una entrega validada; la experiencia industrial, los casos, Factory y TallyNorth respaldan esa propuesta.
 
 ## Desarrollo
 

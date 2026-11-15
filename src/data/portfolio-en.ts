@@ -5,8 +5,8 @@ import type { PortfolioData } from '@/data/portfolio';
 
 export const contentEn: PortfolioData = {
   "meta": {
-    "title": "Catriel Bartezaghi | Software Engineer · Dairy ERP & AI",
-    "description": "Software engineer with dairy industry ERP experience: production, batch traceability, inventory and sales. Full stack development with PHP, React and AI agents.",
+    "title": "Catriel Bartezaghi | Software Engineer · Full Stack",
+    "description": "Software engineer working across the full development process: analysis, design, implementation, validation and evolution. Experience with ERP and AI.",
     "locale": "en_US"
   },
   "languageToggle": {
@@ -20,7 +20,7 @@ export const contentEn: PortfolioData = {
   },
   "hero": {
     "name": "Catriel Bartezaghi",
-    "eyebrow": "Software Engineer · Full stack / Backend",
+    "eyebrow": "Software Engineer",
     "headline": "Full stack. Backend focus.",
     "proofPoints": [
       "Dairy industry ERP",
@@ -53,10 +53,11 @@ export const contentEn: PortfolioData = {
       "role": "Full Stack Developer",
       "company": "Serfe",
       "companyUrl": "https://www.serfe.com/",
-      "summary": "Developing the ERP and connected systems for Cassini y Cesaratto, a dairy and cheese manufacturer, as part of the Serfe team.",
+      "summary": "Developing and evolving a multi-application ERP for a dairy and cheese manufacturer as part of the Serfe team.",
       "bullets": [
         "Production workflows, batch traceability, inventory, sales and dispatch.",
-        "Planning and technical coordination across workstreams.",
+        "Client analysis, data and workflow design, delivery planning and technical coordination.",
+        "Automated tests and integration checks to evolve a system that is already in operation.",
         "Daily collaboration in English with an international team on a B2B web project."
       ]
     },
@@ -67,8 +68,9 @@ export const contentEn: PortfolioData = {
       "companyUrl": "https://cipax.dev/",
       "summary": "End-to-end module development across five Laravel platforms for finance, events and community support.",
       "bullets": [
-        "Business rules, permissions and integrations.",
-        "Financial workflows and AI-assisted content generation with human review."
+        "Data modeling, business rules, permissions and interfaces for complete modules.",
+        "Financial workflows with transactions and validations to maintain consistent operations.",
+        "AI integration for multilingual content, with caching, failure handling and human review."
       ]
     }
   ],
