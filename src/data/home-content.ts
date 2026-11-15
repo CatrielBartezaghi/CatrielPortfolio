@@ -52,7 +52,7 @@ export const homeContent: Record<Language, HomeContent> = {
       { title: 'Desarrollar y coordinar.', text: 'Diseño datos, backend e interfaces. Divido el trabajo y reviso entregas de otros desarrolladores.' },
       { title: 'Probar y evolucionar.', text: 'Incorporo pruebas y controles de integración para mejorar sistemas que ya están en uso.' },
     ],
-    ai: { label: 'IA dentro del proceso', text: 'Uso agentes para analizar, implementar y revisar, con contexto y criterios de aceptación definidos. También diseñé Factory, una herramienta en beta para coordinar ese flujo. Las decisiones y la validación siguen bajo mi responsabilidad.', link: 'Conocer Factory' },
+    ai: { label: 'IA dentro del proceso', text: 'Desarrollo mi propia software factory para coordinar tickets, implementación, revisión y pruebas con agentes. La alineo con los procesos de la empresa para trabajar en distintos proyectos y sistemas. Las decisiones y la validación siguen bajo mi responsabilidad.', link: 'Cómo funciona mi software factory' },
     experience: 'Experiencia', experienceTitle: 'Sistemas reales.\nResponsabilidad creciente.',
     stackLabel: 'Tecnologías en contexto',
     stack: [
@@ -102,7 +102,7 @@ export const homeContent: Record<Language, HomeContent> = {
       { title: 'Build and coordinate.', text: 'Design data, backend and interfaces. Break down the work and review other developers’ deliveries.' },
       { title: 'Test and evolve.', text: 'Introduce tests and integration checks to improve systems that are already in use.' },
     ],
-    ai: { label: 'AI within the process', text: 'I use agents to analyze, implement and review, with clear context and acceptance criteria. I also designed Factory, a tool in beta for coordinating this workflow. Decisions and validation remain my responsibility.', link: 'Explore Factory' },
+    ai: { label: 'AI within the process', text: 'I build my own software factory to coordinate tickets, implementation, review and testing with agents. I align it with company processes to work across different projects and systems. Decisions and validation remain my responsibility.', link: 'How my software factory works' },
     experience: 'Experience', experienceTitle: 'Real systems.\nGrowing responsibility.',
     stackLabel: 'Technology in context',
     stack: [

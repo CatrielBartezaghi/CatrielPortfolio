@@ -59,6 +59,10 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
           </div>
           <HomeMethodVisual language={language} />
         </div>
+        <aside className='hp-method-factory' aria-labelledby='factory-heading'>
+          <p className='vh-eyebrow'>{positioning.factory.label}</p>
+          <div><h3 id='factory-heading'>{positioning.factory.title}</h3><p>{positioning.factory.text}</p><Link href={`/${language}/how-i-work/factory`} className='vh-text-link'>{positioning.factory.link}<ArrowUpRight size={17} aria-hidden='true' /></Link></div>
+        </aside>
       </section>
 
       <section className='hp-erp vh-container' id='work' aria-labelledby='work-heading'>

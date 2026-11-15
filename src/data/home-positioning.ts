@@ -11,6 +11,7 @@ type HomePositioning = {
   methodTitle: string;
   methodIntro: string;
   methodLink: string;
+  factory: { label: string; title: string; text: string; link: string };
   erpLabel: string;
   erpTitle: string;
   erpIntro: string;
@@ -41,6 +42,7 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodTitle: 'Criterio técnico.\nAgentes con contexto.',
     methodIntro: 'Trabajo con el cliente para entender el negocio y definir la solución. Diseño la arquitectura, preparo el contexto y coordino agentes a lo largo del desarrollo. Reviso su trabajo, resuelvo lo que requiere mi intervención y respondo por el resultado completo.',
     methodLink: 'Cómo desarrollo software en la era de la IA',
+    factory: { label: 'Mi herramienta de desarrollo', title: 'Desarrollo mi propia software factory.', text: 'La adapto a los procesos y convenciones de la empresa para coordinar agentes desde los tickets hasta la implementación, la revisión y las pruebas. Forma parte de mi manera de trabajar en distintos proyectos y sistemas.', link: 'Cómo funciona mi software factory' },
     erpLabel: 'Trabajo profesional · Serfe',
     erpTitle: 'Software para\nla industria láctea.',
     erpIntro: 'A través de Serfe, desarrollo y evoluciono un ERP para una empresa láctea productora de quesos. Es un conjunto de aplicaciones que conectan producción, trazabilidad por lotes, inventario, expedición y gestión comercial.',
@@ -54,7 +56,6 @@ export const homePositioning: Record<Language, HomePositioning> = {
     erpCaption: 'Una misma operación atraviesa varias aplicaciones: una producción modifica existencias y una entrega necesita validar el stock por lote.',
     evidence: [
       { slug: 'industrial-traceability', label: '01 / Evolución del ERP', title: 'Conectar producción, lotes y stock.', text: 'Analizo las reglas con el cliente, diseño e implemento cambios y preparo pruebas de integración para comprobar sus efectos sobre los datos.', status: 'Entregas por etapas · Activación integral en curso', link: 'Ver decisiones y pruebas de Trazabilidad' },
-      { slug: 'engineering-factory', label: '02 / Otra iniciativa: mejorar el proceso', title: 'Factory: automatizar parte del trabajo.', text: 'Impulso y diseño una herramienta para preparar contexto y coordinar implementación, revisión y pruebas con agentes. Los pilotos exploran este flujo; las decisiones y la validación siguen bajo responsabilidad humana.', status: 'Beta local · Pilotos reales', link: 'Conocer Factory' },
     ],
     otherLabel: 'Más experiencia para explorar',
     otherWork: [
@@ -80,6 +81,7 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodTitle: 'Engineering judgment.\nAgents with context.',
     methodIntro: 'I work with clients to understand the business and define the solution. I design the architecture, prepare context and coordinate agents throughout development. I review their work, handle what needs my intervention and take responsibility for the complete result.',
     methodLink: 'How I develop software in the AI era',
+    factory: { label: 'My development tooling', title: 'I build my own software factory.', text: 'I tailor it to the company’s processes and conventions to coordinate agents from tickets through implementation, review and testing. It is part of how I work across different projects and systems.', link: 'How my software factory works' },
     erpLabel: 'Professional work · Serfe',
     erpTitle: 'Software for\nthe dairy industry.',
     erpIntro: 'Through Serfe, I develop and evolve an ERP for a dairy and cheese manufacturer. It is a set of applications connecting production, batch traceability, inventory, dispatch and commercial operations.',
@@ -93,7 +95,6 @@ export const homePositioning: Record<Language, HomePositioning> = {
     erpCaption: 'A single operation spans several applications: production changes inventory, and a delivery needs stock checks by batch.',
     evidence: [
       { slug: 'industrial-traceability', label: '01 / Evolving the ERP', title: 'Connect production, batches and inventory.', text: 'I clarify rules with the client, design and implement changes, and prepare integration tests to verify their effects on data.', status: 'Staged delivery · Full operational rollout in progress', link: 'Explore Traceability decisions and tests' },
-      { slug: 'engineering-factory', label: '02 / A separate initiative: improving the process', title: 'Factory: automate parts of the work.', text: 'I drive and design a tool that prepares context and coordinates implementation, review and testing with agents. Pilots explore this workflow; decisions and validation remain a human responsibility.', status: 'Local beta · Real pilots', link: 'Explore Factory' },
     ],
     otherLabel: 'More experience to explore',
     otherWork: [

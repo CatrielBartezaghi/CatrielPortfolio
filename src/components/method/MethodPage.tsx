@@ -43,12 +43,18 @@ export function MethodPage({ language }: { language: Language }) {
         </div>
       </MethodJourney>
 
+      <section id='factory' className='method-factory method-container' aria-labelledby='method-factory-title'>
+        <p className='method-eyebrow'>{content.factory.label}</p>
+        <div className='method-section-intro'><h2 id='method-factory-title'>{content.factory.title}</h2></div>
+        <p className='method-factory-copy'>{content.factory.text}</p>
+        <Link className='method-link' href={`/${language}/how-i-work/factory`}>{content.factory.link}<ArrowUpRight size={17} aria-hidden='true' /></Link>
+      </section>
+
       <section id='evidence' className='method-evidence method-container' aria-labelledby='evidence-title'>
         <p className='method-eyebrow'>{content.closing.label}</p>
         <div className='method-section-intro'><h2 id='evidence-title'>{content.closing.title}</h2><p>{content.closing.intro}</p></div>
         <div className='method-case-links'>
           <Link className='method-case-link' href={`/${language}/work/industrial-traceability`}><span className='method-eyebrow'>ERP / {language === 'es' ? 'Trazabilidad' : 'Traceability'}</span><h3>{content.closing.erp}<ArrowUpRight size={25} aria-hidden='true' /></h3><p>{content.closing.erpText}</p></Link>
-          <Link className='method-case-link' href={`/${language}/work/engineering-factory`}><span className='method-eyebrow'>Factory / Beta</span><h3>{content.closing.factory}<ArrowUpRight size={25} aria-hidden='true' /></h3><p>{content.closing.factoryText}</p></Link>
         </div>
         <details id='resources' className='method-disclosure method-references'>
           <summary>{content.resources.title}<Plus size={18} aria-hidden='true' /></summary>

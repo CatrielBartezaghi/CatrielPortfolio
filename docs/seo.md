@@ -20,7 +20,7 @@ Estas consultas son hipótesis basadas en la experiencia y el objetivo profesion
 | Combinar sector y tecnología | desarrollador PHP MySQL ERP lácteo; desarrollador React sistemas de ventas lácteas | `/es` y casos del ERP |
 | Evaluar conocimiento del negocio | desarrollador trazabilidad lotes producción quesos; software ERP inventario industria láctea | `/es/work/industrial-traceability` |
 | Evaluar software comercial | desarrollador ERP ventas PHP React; sistemas para vendedores empresa láctea | `/es/work/erp-commercial-modernization` |
-| Evaluar el trabajo con IA | ingeniero de software ERP agentes de IA; desarrollador full stack con IA | `/es/how-i-work` y `/es/work/engineering-factory` |
+| Evaluar el trabajo con IA | ingeniero de software agentes de IA; software factory propia; desarrollador full stack con IA | `/es/how-i-work` y `/es/how-i-work/factory` |
 | Buscar en inglés | dairy ERP software engineer; PHP developer dairy industry; dairy software engineer AI-assisted development | `/en` y casos en inglés |
 | Encontrar a la persona | Catriel Bartezaghi; Catriel Bartezaghi ERP; Catriel Bartezaghi CV | portada y CV en ambos idiomas |
 

@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...['es', 'en'].map((lang) => ({
+        source: `/${lang}/work/engineering-factory`,
+        destination: `/${lang}/how-i-work/factory`,
+        permanent: true,
+      })),
       {
         source: '/',
         destination: '/en',

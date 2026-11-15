@@ -1,6 +1,7 @@
 import { getPortfolioContent, languages } from '@/data/portfolio';
 import { homePositioning } from '@/data/home-positioning';
 import { methodContent } from '@/data/method-content';
+import { factoryContent } from '@/data/factory-content';
 import { siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -11,6 +12,7 @@ export function GET() {
     const data = getPortfolioContent(language);
     const copy = homePositioning[language];
     const method = methodContent[language];
+    const factory = factoryContent[language];
     return [
       `## ${language === 'es' ? 'Perfil y experiencia en español' : 'Profile and experience in English'}`,
       '',
@@ -24,6 +26,7 @@ export function GET() {
       '',
       `- [${data.meta.title}](${siteUrl}/${language}): ${data.meta.description}`,
       `- [${method.title}](${siteUrl}/${language}/how-i-work): ${method.subtitle}`,
+      `- [${factory.title}](${siteUrl}/${language}/how-i-work/factory): ${factory.description}`,
       `- [${language === 'es' ? 'CV' : 'Resume'}](${siteUrl}/${language}/resume)`,
       '',
       ...data.caseStudies.map(project => `- [${project.title}](${siteUrl}/${language}/work/${project.slug}): ${project.description} ${project.status ?? ''}`),

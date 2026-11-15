@@ -46,7 +46,7 @@ export const contentEn: PortfolioData = {
     "implementation": "Implementation",
     "stack": "Technologies"
   },
-  "caseStudies": [selectedCases.en[0], selectedCases.en[2], casesEnA[0], selectedCases.en[1], casesEnB[0]],
+  "caseStudies": [selectedCases.en[0], selectedCases.en[1], casesEnA[0], casesEnB[0]],
   "experience": [
     {
       "year": "Apr 2025 — Present",

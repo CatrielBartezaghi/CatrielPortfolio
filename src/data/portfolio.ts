@@ -6,7 +6,6 @@ export type Language = (typeof languages)[number];
 
 export const caseSlugs = [
   'industrial-traceability',
-  'engineering-factory',
   'erp-commercial-modernization',
   'financial-workflows',
   'tallynorth',

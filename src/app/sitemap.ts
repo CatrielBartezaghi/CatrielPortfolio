@@ -19,12 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  const methodRoutes: MetadataRoute.Sitemap = languages.map(language => ({
-    url: `${siteUrl}/${language}/how-i-work`,
-    changeFrequency: 'monthly',
+  const methodRoutes: MetadataRoute.Sitemap = languages.flatMap(language => ['', '/factory'].map(path => ({
+    url: `${siteUrl}/${language}/how-i-work${path}`,
+    changeFrequency: 'monthly' as const,
     priority: 0.8,
-    alternates: { languages: localizedAlternates('/how-i-work') },
-  }));
+    alternates: { languages: localizedAlternates(`/how-i-work${path}`) },
+  })));
 
   const resumeRoutes: MetadataRoute.Sitemap = languages.map(language => ({
     url: `${siteUrl}/${language}/resume`,

@@ -27,7 +27,8 @@ export function Navbar({ data, language }: { data: PortfolioData; language: Lang
     <header className='site-header'>
       <ScrollProgress />
       <div className='site-nav'>
-        <Link href={`/${language}`} className='site-brand' onClick={close} aria-label={`${data.hero.name} — ${language === 'es' ? 'Inicio' : 'Home'}`}><span>cb.</span><span>{data.hero.name}</span></Link>
+        {/* A document navigation also resets page animations and returns to the top. */}
+        <a href={`/${language}`} className='site-brand' onClick={close} aria-label={`${data.hero.name} — ${language === 'es' ? 'Inicio' : 'Home'}`}><span>cb.</span><span>{data.hero.name}</span></a>
         <nav className='site-desktop-links' aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}><Link href={methodPath} aria-current={pathname === methodPath ? 'page' : undefined}>{methodLabel}</Link>{links.slice(0, 2).map(([id, label]) => <Link key={id} href={`/${language}#${id}`}>{label}</Link>)}</nav>
         <div className='site-actions'>
           <Link className='site-resume' href={`/${language}/resume`} onClick={close}>{data.actions.resume}</Link>

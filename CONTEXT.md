@@ -17,5 +17,5 @@ Asignación de trabajo delimitado a agentes de IA, con contexto, dependencias y 
 _Avoid_: Desarrollo sin intervención humana, autonomía ilimitada.
 
 **Factory**:
-Herramienta en beta que Catriel impulsa y diseña para automatizar partes de su flujo de ingeniería y adaptar la ejecución con agentes a las convenciones y necesidades de gestión del entorno laboral.
-_Avoid_: Fábrica de software como empresa, plataforma comercial consolidada.
+Software factory propia en beta que Catriel diseña, desarrolla y evoluciona para coordinar tickets, implementación, revisión y pruebas con agentes dentro de su proceso de ingeniería. Se alinea con los procesos y convenciones de la empresa y está pensada para trabajar con distintos proyectos y sistemas. Los pilotos documentados se realizaron en un ERP; ese contexto no define su alcance. Se presenta como herramienta de trabajo transversal dentro del método.
+_Avoid_: Proyecto funcional independiente, herramienta exclusiva del ERP, fábrica de software como empresa, plataforma comercial consolidada.
