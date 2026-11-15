@@ -4,10 +4,10 @@ export const casesEnA: CaseStudy[] = [
   {
     "slug": "financial-workflows",
     "featured": false,
-    "category": "Business platforms",
+    "category": "Financial systems",
     "employer": "Professional work · Cipax",
-    "title": "Business rules across Laravel platforms.",
-    "description": "Built complete modules for business platforms: financial operations, permissions and AI integrations. Data consistency and human review of generated content.",
+    "title": "Consistent financial operations.",
+    "description": "Full-stack Laravel development connecting orders, payments, movements and balances with validation and access controls.",
     "evidence": [
       "End-to-end models, services, permissions, reports, and interfaces",
       "Financial workflows protected by transactions and rollback",
@@ -15,16 +15,17 @@ export const casesEnA: CaseStudy[] = [
       "Two-factor authentication, automations, and domain-specific access rules"
     ],
     "technologies": [
+      "PHP",
       "Laravel",
-      "MySQL / PostgreSQL",
-      "Blade / Livewire",
-      "OpenAI API"
+      "PostgreSQL",
+      "Eloquent",
+      "Blade"
     ],
     "diagram": "cipax",
-    "summary": "At Cipax I worked end to end across five Laravel platforms. Two examples show the core of my contribution: financial operations spanning multiple entities, and a timeline generating AI-assisted descriptions with human editing.",
+    "summary": "At Cipax I built financial modules connecting orders, payments, movements and balances. My work covered data models, business rules, permissions and interfaces, with transactions to prevent partially recorded operations.",
     "context": "The platforms shared a similar technical foundation while serving different domains: financial and accounting workflows, grant administration, event operations, community support, and multi-organization management. During my time at the company, my contribution covered models, migrations, services, controllers, permissions, reports, and interfaces.",
-    "problem": "Each product involved rules beyond CRUD operations: actions affecting several entities, permission-dependent data, automations, reports, and edge cases. The challenge was to deliver complete modules without losing consistency or flattening the differences between domains.",
-    "role": "I implemented end-to-end full-stack functionality across relational modeling, business logic, integrations, access control, administrative and public interfaces, reports, email, and follow-up corrections after functional testing. My contribution varied by platform and is detailed below.",
+    "problem": "An approval or cancellation could affect several entities. The system needed to update orders, movements, balances and withholdings together, restricting each action by permission and transaction state.",
+    "role": "Full-stack financial module development: models and migrations, business logic, transactions, permissions, reports and interfaces. I worked as part of the Cipax team.",
     "initiatives": [
       {
         "name": "Financial management",
@@ -79,9 +80,9 @@ export const casesEnA: CaseStudy[] = [
       "Handling for invalid responses, null values, caching, dates, files, and responsive interfaces"
     ],
     "results": [
-      "Complete modules implemented across five Laravel platforms",
-      "Connected financial workflows with coordinated states and transactional safeguards",
-      "Evidence of full-stack work across different domains, integrations, and interfaces"
+      "Order, collection, payment and cancellation workflows implemented with validation.",
+      "Data updates grouped in transactions to prevent partial states.",
+      "Backend actions restricted by permissions and business state."
     ],
     "tradeoffs": [
       "A shared Laravel foundation accelerated delivery, while each domain retained its own models, permissions, and rules",
@@ -99,6 +100,7 @@ export const casesEnA: CaseStudy[] = [
       "One operation, one consistent outcome.",
       "AI with context and human editing.",
       "Permissions beyond the interface."
-    ]
+    ],
+    "status": "Modules implemented · Team delivery"
   }
 ];

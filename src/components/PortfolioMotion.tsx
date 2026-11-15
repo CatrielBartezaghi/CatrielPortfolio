@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
@@ -8,56 +8,58 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Static content is passed by the server; only the motion layer runs here. */
+/** Server-rendered content stays readable before animation and without JavaScript. */
 export function PortfolioMotion({ children, home = false }: { children: React.ReactNode; home?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.motion-line', { yPercent: 110, duration: 1, stagger: .12, ease: 'power3.out', clearProps: 'transform' });
+      gsap.from('.motion-line', { yPercent: 110, duration: .85, stagger: .1, ease: 'power3.out', clearProps: 'transform' });
       gsap.utils.toArray<HTMLElement>('.motion-reveal').forEach(element => {
-        gsap.from(element, { y: 28, opacity: 0, duration: .75, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: element, start: 'top 93%', once: true } });
+        gsap.from(element, { y: 24, opacity: 0, duration: .6, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: element, start: 'top 94%', once: true } });
+      });
+      const statement = root.current?.querySelector('.vh-statement');
+      if (statement) gsap.fromTo('.vh-text-word', { color: '#797979' }, {
+        color: '#ededed', stagger: .08, ease: 'none',
+        scrollTrigger: { trigger: statement, start: 'top 80%', end: 'bottom 50%', scrub: .5 },
       });
     });
-    if (home) media.add('(min-width: 821px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)', () => {
-      const scene = root.current?.querySelector<HTMLElement>('.vh-story');
+    if (home) media.add('(min-width: 900px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)', () => {
       const showcase = root.current?.querySelector<HTMLElement>('.vh-showcase');
       const track = root.current?.querySelector<HTMLElement>('.vh-showcase-track');
-      const statement = root.current?.querySelector<HTMLElement>('.vh-statement-section');
-      if (!scene || !showcase || !track || !statement) return;
-      const text = statement.querySelector<HTMLElement>('.vh-statement');
-      if (!text || text.getBoundingClientRect().height + 180 > innerHeight) return;
-      scene.classList.add('vh-story--enhanced');
-      const distance = () => Math.max(0, track.scrollWidth - scene.clientWidth);
-      if (!distance()) { scene.classList.remove('vh-story--enhanced'); return; }
-      const lenis = new Lenis({ duration: 1.05, anchors: { offset: -90 } });
+      if (!showcase || !track) return;
+      showcase.classList.add('vh-showcase--enhanced');
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('.vh-project'));
+      // Use the reading layout when zoom or text size leaves too little vertical room.
+      if (cards.some(card => card.getBoundingClientRect().height > innerHeight - 120)) {
+        showcase.classList.remove('vh-showcase--enhanced');
+        return;
+      }
+      const distance = () => Math.max(0, track.scrollWidth - showcase.clientWidth);
+      if (!distance()) { showcase.classList.remove('vh-showcase--enhanced'); return; }
+      const lenis = new Lenis({ duration: .9, anchors: true });
       const onScroll = () => ScrollTrigger.update();
       lenis.on('scroll', onScroll);
       let frame = 0;
       const tick = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(tick); };
       frame = requestAnimationFrame(tick);
-      const timeline = gsap.timeline({ scrollTrigger: {
-        trigger: scene, start: 'top top', end: () => `+=${distance() + innerHeight * 2.3}`,
-        pin: true, scrub: .65, anticipatePin: 1, invalidateOnRefresh: true,
-      } });
-      const travelDuration = Math.max(1, distance() / 650);
-      timeline.to(track, { x: () => -distance(), duration: travelDuration, ease: 'none' });
-      timeline.to(showcase, { autoAlpha: 0, duration: .45, ease: 'none' });
-      timeline.fromTo(statement, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: .55 }, '<.12');
-      timeline.fromTo('.vh-text-word', { color: '#858585' }, { color: '#ededed', stagger: .075, duration: .75, ease: 'none' });
-      timeline.to({}, { duration: .35 });
+      // Velox's pinned showcase: vertical scrolling moves the project track sideways.
+      const animation = gsap.to(track, {
+        x: () => -distance(), ease: 'none',
+        scrollTrigger: { trigger: showcase, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: .65, anticipatePin: 1, invalidateOnRefresh: true },
+      });
       let keyboardNavigation = false;
       const onKey = (event: KeyboardEvent) => { if (event.key === 'Tab') keyboardNavigation = true; };
       const onPointer = () => { keyboardNavigation = false; };
       const onFocus = (event: FocusEvent) => {
         if (!keyboardNavigation) return;
         const card = (event.target as HTMLElement).closest<HTMLElement>('.vh-project');
-        const trigger = timeline.scrollTrigger;
+        const trigger = animation.scrollTrigger;
         if (!card || !trigger) return;
         const offset = Math.min(distance(), Math.max(0, card.offsetLeft - innerWidth * .08));
-        const progress = (offset / distance()) * (travelDuration / timeline.duration());
+        const progress = offset / distance();
         lenis.scrollTo(trigger.start + progress * (trigger.end - trigger.start), { immediate: true });
-        timeline.progress(progress);
+        animation.progress(progress);
       };
       track.addEventListener('focusin', onFocus);
       document.addEventListener('keydown', onKey);
@@ -72,7 +74,7 @@ export function PortfolioMotion({ children, home = false }: { children: React.Re
         cancelAnimationFrame(frame);
         lenis.off('scroll', onScroll);
         lenis.destroy();
-        scene.classList.remove('vh-story--enhanced');
+        showcase.classList.remove('vh-showcase--enhanced');
       };
     });
     return () => media.revert();

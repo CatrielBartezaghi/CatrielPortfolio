@@ -27,7 +27,7 @@ export const resumeContent: Record<Language, ResumeData> = {
   en: {
     language: 'en', name: 'Catriel Bartezaghi', headline: 'Backend-Focused Full Stack Software Engineer', location: 'Santa Fe, Argentina', contact,
     labels: { summary: 'Professional Summary', skills: 'Technical Skills', experience: 'Professional Experience', project: 'Selected Project', education: 'Education & Languages' },
-    summary: 'Informatics Engineer and backend-focused Full Stack Developer experienced in business-critical industrial and financial systems. I translate complex workflows into maintainable data models, validations, integrations, automated tests, and CI/CD while modernizing active software incrementally.',
+    summary: 'Informatics Engineer and backend-focused Full Stack Developer with dairy industry ERP experience in cheese production, batch traceability, inventory and sales. I combine business analysis, PHP, SQL and React with AI-assisted development, automated tests and CI/CD to evolve business systems.',
     skills: [
       { label: 'Backend', items: ['PHP', 'Laravel', 'REST APIs', 'Python', 'FastAPI'] },
       { label: 'Data', items: ['MySQL', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Phinx', 'Alembic', 'data modeling'] },
@@ -58,7 +58,7 @@ export const resumeContent: Record<Language, ResumeData> = {
   es: {
     language: 'es', name: 'Catriel Bartezaghi', headline: 'Desarrollador Full Stack con foco backend', location: 'Santa Fe, Argentina', contact,
     labels: { summary: 'Perfil Profesional', skills: 'Habilidades Técnicas', experience: 'Experiencia Profesional', project: 'Proyecto Destacado', education: 'Educación e Idiomas' },
-    summary: 'Ingeniero en Informática y desarrollador full stack con foco backend, con experiencia en sistemas críticos para operaciones industriales y financieras. Convierto flujos complejos en modelos de datos, validaciones, integraciones, pruebas automatizadas y CI/CD, modernizando sistemas activos de forma incremental.',
+    summary: 'Ingeniero en Informática y desarrollador full stack con foco backend, con experiencia en ERP para la industria láctea: producción de quesos, trazabilidad, inventario y ventas. Combino análisis de negocio, PHP, SQL y React con desarrollo asistido por IA, pruebas automatizadas y CI/CD para evolucionar sistemas de negocio.',
     skills: [
       { label: 'Backend', items: ['PHP', 'Laravel', 'APIs REST', 'Python', 'FastAPI'] },
       { label: 'Datos', items: ['MySQL', 'PostgreSQL', 'SQL', 'SQLAlchemy', 'Phinx', 'Alembic', 'modelado de datos'] },

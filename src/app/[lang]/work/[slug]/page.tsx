@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseStudyView } from '@/components/CaseStudyView';
 import { caseSlugs, getCaseStudy, getPortfolioContent, isCaseSlug, isLanguage, languages } from '@/data/portfolio';
+import { StructuredData } from '@/components/StructuredData';
+import { pageMetadata, pageStructuredData } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -14,15 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLanguage(lang) || !isCaseSlug(slug)) return {};
   const project = getCaseStudy(lang, slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
+    language: lang,
+    path: `/work/${slug}`,
     title: `${project.title} | Catriel Bartezaghi`,
     description: project.description,
-    alternates: {
-      canonical: `/${lang}/work/${slug}`,
-      languages: { en: `/en/work/${slug}`, es: `/es/work/${slug}` },
-    },
-    openGraph: { title: project.title, description: project.description, type: 'article', url: `/${lang}/work/${slug}` },
-  };
+  });
 }
 
 export default async function CasePage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -30,5 +29,6 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
   if (!isLanguage(lang) || !isCaseSlug(slug)) notFound();
   const project = getCaseStudy(lang, slug);
   if (!project) notFound();
-  return <CaseStudyView project={project} data={getPortfolioContent(lang)} language={lang} />;
+  const structuredData = pageStructuredData({ language: lang, path: `/work/${slug}`, title: project.title, description: project.description });
+  return <><StructuredData data={structuredData} /><CaseStudyView project={project} data={getPortfolioContent(lang)} language={lang} /></>;
 }

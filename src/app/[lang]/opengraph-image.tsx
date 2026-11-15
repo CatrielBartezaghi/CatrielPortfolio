@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { getPortfolioContent, isLanguage } from '@/data/portfolio';
 import { homePositioning } from '@/data/home-positioning';
 
-export const alt = 'Catriel Bartezaghi - Software Engineer';
+export const alt = 'Catriel Bartezaghi | Software Engineer · Dairy ERP · AI';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -18,7 +18,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
         {data.hero.name}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        <div style={{ fontSize: 24, letterSpacing: 2, textTransform: 'uppercase', color: '#7bb6ff' }}>Software Engineer</div>
+        <div style={{ fontSize: 24, letterSpacing: 2, textTransform: 'uppercase', color: '#e2b77e' }}>{data.hero.eyebrow}</div>
         <div style={{ maxWidth: 980, fontSize: 68, lineHeight: 1.05, fontWeight: 750, letterSpacing: -2 }}>{copy.headline.join(' ')}</div>
         <div style={{ fontSize: 26, color: '#b3b3b3' }}>{data.hero.proofPoints.join('  ·  ')}</div>
       </div>

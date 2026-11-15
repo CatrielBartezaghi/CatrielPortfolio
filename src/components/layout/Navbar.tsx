@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import type { Language, PortfolioData } from '@/data/portfolio';
 
 export function Navbar({ data, language }: { data: PortfolioData; language: Language }) {
@@ -24,6 +25,7 @@ export function Navbar({ data, language }: { data: PortfolioData; language: Lang
   const close = () => setOpen(false);
   return (
     <header className='site-header'>
+      <ScrollProgress />
       <div className='site-nav'>
         <Link href={`/${language}`} className='site-brand' onClick={close} aria-label={`${data.hero.name} — ${language === 'es' ? 'Inicio' : 'Home'}`}><span>cb.</span><span>{data.hero.name}</span></Link>
         <nav className='site-desktop-links' aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}><Link href={methodPath} aria-current={pathname === methodPath ? 'page' : undefined}>{methodLabel}</Link>{links.slice(0, 2).map(([id, label]) => <Link key={id} href={`/${language}#${id}`}>{label}</Link>)}</nav>

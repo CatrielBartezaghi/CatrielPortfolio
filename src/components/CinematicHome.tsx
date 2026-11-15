@@ -1,9 +1,12 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowDown, ArrowUpRight, Boxes, Factory, ShoppingBag } from 'lucide-react';
+import SplitText from '@/components/react-bits/SplitText';
+import { ContactLinks } from '@/components/ContactLinks';
 import ScrollFloat from '@/components/react-bits/ScrollFloat';
 import FlowingMenu from '@/components/react-bits/FlowingMenu';
-import { EditorialArtwork } from '@/components/EditorialArtwork';
 import { HomeMethodVisual } from '@/components/HomeMethodVisual';
+import { ScrollStatement } from '@/components/react-bits/ScrollStatement';
 import { homePositioning } from '@/data/home-positioning';
 import '@/app/home-positioning.css';
 import { homeContent } from '@/data/home-content';
@@ -19,10 +22,10 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
   return (
     <div className='velox-home positioned-home editorial-home'>
       <section className='vh-hero' aria-labelledby='hero-heading'>
-        <div className='editorial-hero-art'><EditorialArtwork /><span className='editorial-art-caption' aria-hidden='true'>FIG. 01 / {language === 'es' ? 'IDEAS EN MOVIMIENTO' : 'IDEAS IN MOTION'}</span></div>
         <div className='vh-hero-inner'>
-          <p className='vh-eyebrow'>{data.hero.name}<span aria-hidden='true'>/</span>Software Engineer</p>
-          <h1 id='hero-heading'><span>{positioning.headline[0]}</span><em>{positioning.headline[1]}</em></h1>
+          <div className='editorial-hero-copy'>
+          <p className='vh-eyebrow'>{data.hero.name}<span aria-hidden='true'>/</span>{data.hero.eyebrow}</p>
+          <SplitText id='hero-heading'><span>{positioning.headline[0]}</span><em>{positioning.headline[1]}</em></SplitText>
           <div className='editorial-hero-bottom'>
             <div>
               <p className='vh-hero-description'>{positioning.subtitle}</p>
@@ -31,10 +34,18 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
                 <Link href={`/${language}/resume`} className='vh-text-link'>{copy.resume}<ArrowUpRight size={17} aria-hidden='true' /></Link>
               </div>
             </div>
-            <ul className='vh-profile-facts' aria-label={language === 'es' ? 'Perfil' : 'Profile'}>{positioning.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
           </div>
+          </div>
+          <aside className='editorial-hero-profile' aria-label={language === 'es' ? 'Perfil' : 'Profile'}>
+            <div className='editorial-portrait-frame'>
+              <Image className='editorial-hero-portrait' src='/me.jpg' alt={language === 'es' ? `Retrato de ${data.hero.name}` : `Portrait of ${data.hero.name}`} fill sizes='(max-width: 700px) 220px, (max-width: 1100px) 28vw, 360px' loading='eager' />
+            </div>
+            <ul className='vh-profile-facts'>{positioning.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
+          </aside>
         </div>
       </section>
+
+      <ScrollStatement language={language} />
 
       <section className='hp-method vh-container' id='capabilities' aria-labelledby='method-heading'>
         <SectionMeta number='01'>{positioning.methodLabel}</SectionMeta>
@@ -55,8 +66,11 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
           <div className='hp-erp-context'><p>{positioning.erpIntro}</p><p>{positioning.erpRole}</p></div>
         </div>
         <figure className='hp-erp-flow'>
-          <svg className='editorial-erp-line' viewBox='0 0 1200 220' preserveAspectRatio='none' fill='none' aria-hidden='true'><path d='M10 110H1190M195 110C350 5 450 5 600 110S850 215 1005 110' /><circle cx='195' cy='110' r='5' /><circle cx='600' cy='110' r='5' /><circle cx='1005' cy='110' r='5' /></svg>
-          <ol>{positioning.erpFlow.map((item, index) => <li key={item}><small>0{index + 1}</small><span>{item}</span></li>)}</ol>
+          <p className='erp-flow-heading'>{positioning.erpFlowTitle}</p>
+          <ol>{positioning.erpFlow.map((item, index) => {
+            const Icon = [Factory, Boxes, ShoppingBag][index];
+            return <li key={item.title}><div className='erp-area-top'><Icon size={25} strokeWidth={1.5} aria-hidden='true' /><small>0{index + 1}</small></div><h3>{item.title}</h3><p>{item.detail}</p><span className='erp-area-output'>{item.output}</span></li>;
+          })}</ol>
           <figcaption>{positioning.erpCaption}</figcaption>
         </figure>
         <div className='hp-evidence'>{positioning.evidence.map(item => <article key={item.slug}>
@@ -71,18 +85,24 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
         <SectionMeta number='03'>{copy.experience}</SectionMeta>
         <ScrollFloat id='experience-heading' containerClassName='vh-heading' splitBy='words' distance={24} stretch={1.05} ease='power2.out' scrollStart='top 95%' scrollEnd='top 65%'>{positioning.experienceTitle}</ScrollFloat>
         <div className='vh-jobs'>{data.experience.map((job) => <article className='vh-job' key={job.company}>
-          <span>{job.year}</span>
-          <div><h3><a href={job.companyUrl} target='_blank' rel='noreferrer'>{job.company}<ArrowUpRight size={21} aria-hidden='true' /><span className='sr-only'>, {data.actions.openExternal}</span></a></h3><p className='vh-job-role'>{job.role}</p><p className='vh-job-description'>{job.summary}</p><ul className='vh-job-highlights'>{job.bullets.map(text => <li key={text}>{text}</li>)}</ul></div>
+          <header className='job-header'><div><h3><a href={job.companyUrl} target='_blank' rel='noreferrer'>{job.company}<ArrowUpRight size={21} aria-hidden='true' /><span className='sr-only'>, {data.actions.openExternal}</span></a></h3><p className='vh-job-role'>{job.role}</p></div><span className='job-period'>{job.year}</span></header>
+          <div className='job-body'><p className='vh-job-description'>{job.summary}</p><ul className='vh-job-highlights'>{job.bullets.map(text => <li key={text}>{text}</li>)}</ul></div>
         </article>)}</div>
         <div className='vh-stack' aria-label={positioning.stackLabel}>{positioning.stack.map(group => <div key={group.label}><h3>{group.label}</h3><p>{group.value}</p></div>)}</div>
         <div className='vh-background' id='about'>
           <div><p className='vh-eyebrow'>{positioning.educationLabel}</p><h3>{copy.education}</h3><p>{copy.educationMeta}</p></div>
         </div>
-        <div className='hp-other-work'><h3 className='vh-eyebrow'>{positioning.otherLabel}</h3><FlowingMenu className='editorial-project-menu' items={positioning.otherWork.map(item => ({ text: item.title, link: `/${language}/work/${item.slug}`, description: item.text, marquee: `${item.title} ↗` }))} ariaLabel={positioning.otherLabel} bgColor='transparent' textColor='#e9e7e1' marqueeBgColor='#a6bcf5' marqueeTextColor='#101215' borderColor='#34373d' align='left' showIndex showArrow intro={false} speed={35} followCursor={0.15} stretch={0.2} magnet={0} duration={0.5} /></div>
+        <div className='hp-other-work'><h3 className='vh-eyebrow'>{positioning.otherLabel}</h3><FlowingMenu className='editorial-project-menu' items={positioning.otherWork.map(item => ({ text: item.title, link: `/${language}/work/${item.slug}`, description: item.text, marquee: `${item.title} ↗` }))} ariaLabel={positioning.otherLabel} bgColor='transparent' textColor='var(--ed-paper)' marqueeBgColor='var(--ed-accent)' marqueeTextColor='var(--ed-bg)' dividers={false} align='left' showIndex showArrow intro={false} speed={35} followCursor={0.15} stretch={0.2} magnet={0} duration={0.5} /></div>
       </section>
 
       <section className='vh-contact vh-container' id='contact' aria-labelledby='contact-heading'>
-        <div className='hp-contact-content'><SectionMeta number='04'>{data.nav.contact}</SectionMeta><ScrollFloat id='contact-heading' containerClassName='editorial-contact-title' splitBy='words' distance={30} stretch={1.05} ease='power2.out' scrollStart='top 95%' scrollEnd='top 65%'>{copy.contactTitle}</ScrollFloat><p>{positioning.contactText}</p><a className='editorial-email' href={`mailto:${data.contact.email}`}>{data.contact.email}<ArrowUpRight size={28} aria-hidden='true' /></a><div className='vh-social-links'><a href={data.contact.links.linkedin} target='_blank' rel='noreferrer'>LinkedIn<span className='sr-only'>, {data.actions.openExternal}</span><ArrowUpRight size={14} aria-hidden='true' /></a><a href={data.contact.links.github} target='_blank' rel='noreferrer'>GitHub<span className='sr-only'>, {data.actions.openExternal}</span><ArrowUpRight size={14} aria-hidden='true' /></a><Link href={`/${language}/resume`}>{copy.resume}<ArrowUpRight size={14} aria-hidden='true' /></Link></div></div>
+        <div className='hp-contact-content'>
+          <SectionMeta number='04'>{data.nav.contact}</SectionMeta>
+          <ScrollFloat id='contact-heading' containerClassName='editorial-contact-title' splitBy='words' distance={18} stretch={1} ease='power2.out' scrollStart='top 95%' scrollEnd='top 70%'>{copy.contactTitle}</ScrollFloat>
+          <p>{positioning.contactText}</p>
+          <a className='editorial-email' href={`mailto:${data.contact.email}`}>{data.contact.email}<ArrowUpRight size={23} aria-hidden='true' /></a>
+          <ContactLinks data={data} language={language} />
+        </div>
       </section>
     </div>
   );

@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Catriel Bartezaghi — Portfolio
 
-## Getting Started
+Portfolio bilingüe ES/EN orientado a selección de perfiles de Software Engineering, Full Stack y Backend. Presenta tres casos profesionales, experiencia resumida y acceso opcional a decisiones técnicas, Factory y TallyNorth.
 
-First, run the development server:
+## Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [la versión en español](http://localhost:3000/es) o [la versión en inglés](http://localhost:3000/en).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run build` verifica TypeScript y genera las páginas de producción.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contenido y presentación
 
-## Learn More
+- `src/data/home-content.ts`: narrativa de portada y selección de proyectos.
+- `src/data/portfolio-es.ts` / `portfolio-en.ts`: experiencia, navegación y metadata.
+- `src/data/cases-*.ts`: casos y detalle técnico.
+- `src/components/CinematicHome.tsx`: recorrido principal, renderizado en el servidor.
+- `src/components/PortfolioMotion.tsx`: animaciones GSAP y Lenis, con limpieza al navegar y alternativas para móvil y movimiento reducido.
+- `.private/`: fuentes y evaluación de posicionamiento; no se publican.
 
-To learn more about Next.js, take a look at the following resources:
+La referencia de composición y movimiento es [Velox](https://github.com/sadeniemela/velox): títulos grandes, entrada de texto, sección fijada y desplazamiento lateral de cards con scroll vertical. El contenido profesional es propio; los diagramas son conceptuales y no exponen datos operativos.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Las rutas de los cinco casos se conservan en ambos idiomas. Los PDF del CV siguen siendo los existentes en `public/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO y descubrimiento
 
-## Deploy on Vercel
+El posicionamiento prioriza ingeniería de software, ERP de la industria láctea y desarrollo asistido por IA. La estrategia, las búsquedas propuestas, los archivos implicados y los pasos de indexación están documentados en [docs/seo.md](docs/seo.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El sitio genera metadata por página, datos estructurados JSON-LD, un sitemap bilingüe y `/llms.txt` a partir del contenido público.

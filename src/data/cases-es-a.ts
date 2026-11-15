@@ -5,10 +5,10 @@ export const casesEsA: CaseStudy[] = [
     "slug": "financial-workflows",
     "featured": false,
     "diagram": "cipax",
-    "category": "Plataformas de gestión",
+    "category": "Sistemas financieros",
     "employer": "Trabajo profesional · Cipax",
-    "title": "Reglas de negocio en plataformas Laravel.",
-    "description": "Desarrollé módulos completos para plataformas de gestión: operaciones financieras, permisos e integraciones con IA. Consistencia de datos y revisión humana del contenido generado.",
+    "title": "Operaciones financieras consistentes.",
+    "description": "Desarrollo full stack en Laravel para conectar órdenes, pagos, movimientos y saldos con validaciones y control de acceso.",
     "evidence": [
       "Modelos, servicios, permisos, reportes e interfaces de punta a punta",
       "Circuitos financieros protegidos con transacciones y rollback",
@@ -16,15 +16,16 @@ export const casesEsA: CaseStudy[] = [
       "2FA, automatizaciones y reglas de acceso según cada dominio"
     ],
     "technologies": [
+      "PHP",
       "Laravel",
-      "MySQL / PostgreSQL",
-      "Blade / Livewire",
-      "OpenAI API"
+      "PostgreSQL",
+      "Eloquent",
+      "Blade"
     ],
-    "summary": "En Cipax trabajé de punta a punta en cinco plataformas Laravel. Dos ejemplos muestran el núcleo de mi aporte: operaciones financieras que afectan varias entidades y un timeline que genera descripciones con IA manteniendo la edición humana.",
+    "summary": "En Cipax desarrollé módulos financieros que conectan órdenes, pagos, movimientos y saldos. Mi trabajo abarcó el modelo de datos, las reglas de negocio, los permisos y las interfaces, con transacciones para evitar que una operación quedara registrada a medias.",
     "context": "Las plataformas compartían una base tecnológica similar, pero resolvían dominios diferentes: circuitos económico-contables, administración de grants, operación de eventos, acompañamiento comunitario y gestión multi-organización. Durante mi etapa en la empresa, mi aporte abarcó modelos, migraciones, servicios, controladores, permisos, reportes e interfaces.",
-    "problem": "Cada producto tenía reglas que iban más allá de un CRUD: acciones que afectaban varias entidades, información condicionada por permisos, automatizaciones, reportes y casos borde. El desafío era implementar módulos completos sin perder consistencia ni mezclar las particularidades de cada dominio.",
-    "role": "Implementé funcionalidades full stack de punta a punta: modelado relacional, lógica de negocio, integraciones, control de acceso, vistas administrativas y públicas, reportes, correos y correcciones posteriores a pruebas funcionales. Mi contribución varió por plataforma y se detalla a continuación.",
+    "problem": "Una aprobación o cancelación podía afectar varias entidades. El sistema necesitaba actualizar órdenes, movimientos, saldos y retenciones de manera coordinada, y restringir cada acción según los permisos y el estado de la operación.",
+    "role": "Desarrollo full stack de módulos financieros: modelos y migraciones, lógica de negocio, transacciones, permisos, reportes e interfaces. Trabajé dentro del equipo de Cipax.",
     "initiatives": [
       {
         "name": "Gestión financiera",
@@ -79,9 +80,9 @@ export const casesEsA: CaseStudy[] = [
       "Manejo de respuestas inválidas, valores nulos, caché, fechas, archivos e interfaces responsive"
     ],
     "results": [
-      "Módulos completos implementados en cinco plataformas Laravel",
-      "Circuitos financieros conectados con estados y resguardos transaccionales",
-      "Evidencia de trabajo full stack en dominios, integraciones e interfaces diferentes"
+      "Flujos de órdenes, cobros, pagos y cancelaciones implementados con sus validaciones.",
+      "Actualizaciones de datos agrupadas en transacciones para evitar estados parciales.",
+      "Acciones restringidas en backend según permisos y estado de negocio."
     ],
     "tradeoffs": [
       "Compartir Laravel entre productos aceleró el trabajo, pero cada dominio mantuvo modelos, permisos y reglas propios",
@@ -99,6 +100,7 @@ export const casesEsA: CaseStudy[] = [
       "Una operación, un resultado consistente.",
       "IA con contexto y edición humana.",
       "Permisos más allá de la interfaz."
-    ]
+    ],
+    "status": "Módulos implementados · Trabajo en equipo"
   }
 ];

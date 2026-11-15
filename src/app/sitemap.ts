@@ -1,14 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { caseSlugs, languages } from '@/data/portfolio';
-
-const siteUrl = 'https://catriel.dev';
+import { localizedAlternates, siteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeRoutes: MetadataRoute.Sitemap = languages.map((language) => ({
     url: `${siteUrl}/${language}`,
     changeFrequency: 'monthly',
     priority: 1,
-    alternates: { languages: { en: `${siteUrl}/en`, es: `${siteUrl}/es` } },
+    alternates: { languages: localizedAlternates() },
   }));
 
   const caseRoutes: MetadataRoute.Sitemap = languages.flatMap((language) =>
@@ -16,12 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/${language}/work/${slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
-      alternates: {
-        languages: {
-          en: `${siteUrl}/en/work/${slug}`,
-          es: `${siteUrl}/es/work/${slug}`,
-        },
-      },
+      alternates: { languages: localizedAlternates(`/work/${slug}`) },
     })),
   );
 
@@ -29,8 +23,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteUrl}/${language}/how-i-work`,
     changeFrequency: 'monthly',
     priority: 0.8,
-    alternates: { languages: { en: `${siteUrl}/en/how-i-work`, es: `${siteUrl}/es/how-i-work` } },
+    alternates: { languages: localizedAlternates('/how-i-work') },
   }));
 
-  return [...homeRoutes, ...methodRoutes, ...caseRoutes];
+  const resumeRoutes: MetadataRoute.Sitemap = languages.map(language => ({
+    url: `${siteUrl}/${language}/resume`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    alternates: { languages: localizedAlternates('/resume') },
+  }));
+
+  return [...homeRoutes, ...methodRoutes, ...caseRoutes, ...resumeRoutes];
 }

@@ -27,6 +27,7 @@ stitch-design/
 
 # private, local-only working documents
 /.private/
+/.scratch/
 
 # debug
 npm-debug.log*

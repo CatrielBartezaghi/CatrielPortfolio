@@ -7,3 +7,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Private project skills
 
 Project-specific private skills are stored in `.private/skills/`. Consult the relevant skill there before working on a task it covers.
+
+For animated UI component selection, installation, or adaptation, read `.private/skills/animated-component-libraries/SKILL.md` together with `.private/skills/portfolio-react-bits/SKILL.md`. The AI should choose and integrate the initial components within the current spec, then present the rendered result for user review. The official React Bits registry is configured in `components.json`.

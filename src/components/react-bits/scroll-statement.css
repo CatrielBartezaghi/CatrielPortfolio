@@ -1,0 +1,11 @@
+.scroll-statement-panel { padding:90px 6vw; }
+.scroll-statement-content { width:min(100%,1180px); margin-inline:auto; }
+.scroll-statement-label { margin:0 0 35px; font:400 .65rem/1.6 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ed-accent); }
+.scroll-statement-text { margin:0; max-width:1100px; font-size:clamp(2rem,4.5vw,4.6rem); line-height:1.17; letter-spacing:-.045em; font-weight:400; text-wrap:pretty; }
+.scroll-statement-hint { display:none; gap:12px; align-items:center; margin-top:40px; font:400 .65rem/1.5 var(--font-mono); color:var(--ed-subtle); }
+.scroll-statement-line { height:1px; background:var(--ed-rule); margin-top:28px; }
+.scroll-statement-line > span { display:block; height:100%; background:var(--ed-accent); transform:scaleX(0); transform-origin:left; }
+.scroll-statement--pinned .scroll-statement-panel { height:calc(100svh - 76px); display:flex; align-items:center; padding-block:40px; }
+.scroll-statement--pinned .scroll-statement-hint { display:inline-flex; }
+@media(max-width:600px) { .scroll-statement-panel { padding:65px 6vw; } .scroll-statement-label { margin-bottom:25px; } }
+@media print { .scroll-statement-panel { height:auto !important; padding-block:30px; } .scroll-statement-hint { display:none !important; } }
