@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, Boxes, Factory, Truck } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Boxes, Factory, Mail, Truck } from 'lucide-react';
 import AnimatedContent from '@/components/react-bits/AnimatedContent';
 import SplitText from '@/components/react-bits/SplitText';
 import { ContactLinks } from '@/components/ContactLinks';
 import ScrollFloat from '@/components/react-bits/ScrollFloat';
 import FlowingMenu from '@/components/react-bits/FlowingMenu';
+import StarBorder from '@/components/react-bits/StarBorder';
 import { HomeMethodVisual } from '@/components/HomeMethodVisual';
 import { ScrollStatement } from '@/components/react-bits/ScrollStatement';
 import { homePositioning } from '@/data/home-positioning';
@@ -109,7 +110,14 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
           <SectionMeta number='04'>{data.nav.contact}</SectionMeta>
           <ScrollFloat id='contact-heading' containerClassName='editorial-contact-title' splitBy='words' distance={18} stretch={1} ease='power2.out' scrollStart='top 95%' scrollEnd='top 70%'>{copy.contactTitle}</ScrollFloat>
           <p>{positioning.contactText}</p>
-          <a className='editorial-email' href={`mailto:${data.contact.email}`}>{data.contact.email}<ArrowUpRight size={23} aria-hidden='true' /></a>
+          <div className='contact-email-action'>
+            <StarBorder as='a' href={`mailto:${data.contact.email}`} className='contact-email-button' color='var(--ed-accent)' trailColor='var(--ed-accent)' backgroundColor='var(--ed-bg)' textColor='var(--ed-paper)' borderColor='var(--ed-accent)' radius={3} duration={8} glow={0.25} trailLength={0.18} hover='brighten' sparkle={false} clickPulse={false}>
+              <Mail size={20} strokeWidth={1.6} aria-hidden='true' />
+              {language === 'es' ? 'Contactame' : 'Contact me'}
+              <ArrowUpRight size={19} aria-hidden='true' />
+            </StarBorder>
+            <a className='editorial-email' href={`mailto:${data.contact.email}`}>{data.contact.email}</a>
+          </div>
           <ContactLinks data={data} language={language} />
         </div>
       </section>

@@ -115,9 +115,13 @@
 .contact-link:hover strong,.contact-link:focus-visible strong { color:var(--ed-accent); }
 .contact-link:hover .contact-link-arrow,.contact-link:focus-visible .contact-link-arrow { transform:translate(2px,-2px); }
 .editorial-home .vh-contact .hp-contact-content > p { max-width:650px; margin:0 0 30px; color:var(--ed-muted); font-size:1rem; line-height:1.85; }
-.editorial-email { display:inline-flex; align-items:center; gap:25px; font-size:clamp(1rem,2vw,1.6rem); padding-block:8px 16px; overflow-wrap:anywhere; }
-.editorial-email:hover { text-decoration:underline; text-underline-offset:8px; }
-.editorial-email svg { flex-shrink:0; color:var(--ed-accent); }
+.contact-email-action { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+.editorial-home .contact-email-button { gap:14px; min-height:56px; padding:17px 25px; font-size:1rem; }
+.contact-email-button svg { flex-shrink:0; color:var(--ed-accent); }
+.contact-email-button:hover { background:color-mix(in srgb,var(--ed-accent) 8%,var(--ed-bg)); }
+.editorial-email { max-width:100%; padding-block:4px; color:var(--ed-muted); font-size:.9rem; line-height:1.7; overflow-wrap:anywhere; }
+.editorial-email:hover { color:var(--ed-paper); text-decoration:underline; text-underline-offset:5px; }
+@media(prefers-reduced-motion:reduce) { .contact-email-button canvas { display:none; } }
 /* Full-width color fields preserve the existing content grid. */
 .editorial-home .hp-method {
   --ed-bg:#1c2229;
@@ -202,8 +206,7 @@
   .editorial-project-menu .rb-menu-end svg { width:18px; }
   .editorial-home .vh-contact { padding-block:60px 70px; }
   .editorial-home .vh-contact h2 { font-size:clamp(1.9rem,8.4vw,3.6rem); }
-  .editorial-email { gap:15px; font-size:.95rem; }
-  .editorial-email svg { width:21px; }
+  .editorial-email { font-size:.95rem; }
 }
 @media(prefers-reduced-motion:reduce) {
   .editorial-project-menu .rb-menu-band { display:none; }
