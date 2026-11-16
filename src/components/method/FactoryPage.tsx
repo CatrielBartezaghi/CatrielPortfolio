@@ -25,14 +25,16 @@ export function FactoryPage({ language }: { language: Language }) {
           <p className='vc-deck'>{content.summary}</p>
           <div className='vc-status'><span className='vh-status'>{content.status}</span><p>{content.statusDate}</p></div>
         </header>
+        <div className='factory-overview'>
+          <div className='vc-reading'><section><h2>{es ? 'Del ticket a una entrega revisable' : 'From ticket to reviewable delivery'}</h2><p>{content.context}</p></section></div>
+          <figure className='vc-visual'><ProjectVisual type='factory' language={language} /><figcaption>{content.diagramCaption}</figcaption></figure>
+        </div>
         <div className='vc-body'>
           <aside className='vc-aside'>
             <h2>{copy.caseRole}</h2><p>{content.role}</p>
             <h3>{portfolio.casePage.stack}</h3><ul className='vh-tags'>{content.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
           </aside>
           <div className='vc-reading'>
-            <section><h2>{es ? 'Del ticket a una entrega revisable' : 'From ticket to reviewable delivery'}</h2><p>{content.context}</p></section>
-            <figure className='vc-visual'><ProjectVisual type='factory' language={language} /><figcaption>{content.diagramCaption}</figcaption></figure>
             <ReadingList title={es ? 'Qué coordina la factory' : 'What the factory coordinates'} items={content.implementation} />
             <section><h2>{copy.caseContext}</h2><p>{content.problem}</p></section>
             <details className='vc-disclosure'>

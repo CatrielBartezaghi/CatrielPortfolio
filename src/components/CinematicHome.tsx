@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, Boxes, Factory, Mail, Truck } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
 import AnimatedContent from '@/components/react-bits/AnimatedContent';
 import SplitText from '@/components/react-bits/SplitText';
 import { ContactLinks } from '@/components/ContactLinks';
 import ScrollFloat from '@/components/react-bits/ScrollFloat';
-import FlowingMenu from '@/components/react-bits/FlowingMenu';
+import ScrollStack, { ScrollStackItem } from '@/components/react-bits/ScrollStack';
+import { ExperienceArtwork } from '@/components/ExperienceArtwork';
+import '@/app/experience-stack.css';
 import StarBorder from '@/components/react-bits/StarBorder';
 import { HomeMethodVisual } from '@/components/HomeMethodVisual';
 import { ScrollStatement } from '@/components/react-bits/ScrollStatement';
@@ -71,20 +73,32 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
           <ScrollFloat id='work-heading' containerClassName='vh-heading' splitBy='words' distance={24} stretch={1.05} ease='power2.out' scrollStart='top 95%' scrollEnd='top 65%'>{positioning.erpTitle}</ScrollFloat>
           <div className='hp-erp-context'><p>{positioning.erpIntro}</p><p>{positioning.erpRole}</p></div>
         </div>
-        <figure className='hp-erp-flow'>
-          <p className='erp-flow-heading'>{positioning.erpFlowTitle}</p>
-          <ol>{positioning.erpFlow.map((item, index) => {
-            const Icon = [Factory, Boxes, Truck][index];
-            return <li key={item.title}><div className='erp-area-top'><Icon size={25} strokeWidth={1.5} aria-hidden='true' /><small>0{index + 1}</small></div><h3>{item.title}</h3><p>{item.detail}</p><span className='erp-area-output'>{item.output}</span></li>;
-          })}</ol>
-          <figcaption>{positioning.erpCaption}</figcaption>
-        </figure>
-        <div className='hp-evidence'>{positioning.evidence.map(item => <article key={item.slug}>
-          <p className='vh-eyebrow'>{item.label}</p>
-          <h3>{item.title}</h3><p>{item.text}</p>
-          <p className='vh-status'>{item.status}</p>
-          <Link className='vh-text-link' href={`/${language}/work/${item.slug}`}>{item.link}<ArrowUpRight size={17} aria-hidden='true' /></Link>
-        </article>)}</div>
+        <section className='hp-cases' aria-labelledby='cases-heading'>
+          <header className='hp-cases-intro'>
+            <h3 id='cases-heading'>{positioning.casesTitle}</h3>
+            <p>{positioning.casesIntro}</p>
+          </header>
+          <ScrollStack className='experience-stack' useWindowScroll smoothScroll={false} snap={false} stackPosition='100px' itemDistance={110} itemStackDistance={16} itemScale={.025} baseScale={.92} dimAmount={.12} holdDistance={100}>
+            {positioning.cases.map((item, index) => <ScrollStackItem key={item.slug} itemClassName={`experience-panel experience-panel-${index}`}>
+              <article aria-labelledby={`case-${item.slug}`}>
+              <p className='hp-case-kicker'><span aria-hidden='true'>{String(index + 1).padStart(2, '0')}</span>{item.label}</p>
+              <div className='experience-panel-body'><div className='experience-panel-copy'>
+              <h4 id={`case-${item.slug}`}>{item.title}</h4>
+              <p className='hp-case-context'>{item.text}</p>
+              <p className='hp-case-proof'>{item.proof}</p>
+              <ul className='hp-case-skills' aria-label={language === 'es' ? 'Habilidades aplicadas' : 'Skills applied'}>{item.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
+              </div><ExperienceArtwork index={index} language={language} /></div>
+              <div className='hp-case-footer'>
+                <p className='vh-status'>{item.status}</p>
+                <div className='hp-case-links'>
+                  <Link className='vh-text-link' href={`/${language}/work/${item.slug}`}>{item.link}<ArrowUpRight size={17} aria-hidden='true' /></Link>
+                  {item.repository && <a className='vh-text-link' href={item.repository} target='_blank' rel='noreferrer'>{positioning.repositoryLabel}<ArrowUpRight size={17} aria-hidden='true' /><span className='sr-only'>, {data.actions.openExternal}</span></a>}
+                </div>
+              </div>
+              </article>
+            </ScrollStackItem>)}
+          </ScrollStack>
+        </section>
       </section>
 
       <section className='vh-experience vh-container' id='experience' aria-labelledby='experience-heading'>
@@ -106,7 +120,6 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
         <div className='vh-background' id='about'>
           <div><p className='vh-eyebrow'>{positioning.educationLabel}</p><h3>{copy.education}</h3><p>{copy.educationMeta}</p></div>
         </div>
-        <div className='hp-other-work'><h3 className='vh-eyebrow'>{positioning.otherLabel}</h3><FlowingMenu className='editorial-project-menu' items={positioning.otherWork.map(item => ({ text: item.title, link: `/${language}/work/${item.slug}`, description: item.text, marquee: `${item.title} ↗` }))} ariaLabel={positioning.otherLabel} bgColor='transparent' textColor='var(--ed-paper)' marqueeBgColor='var(--ed-accent)' marqueeTextColor='var(--ed-bg)' dividers={false} align='left' showIndex showArrow intro={false} speed={35} followCursor={0.15} stretch={0.2} magnet={0} duration={0.5} /></div>
       </section>
 
       <section className='vh-contact vh-container' id='contact' aria-labelledby='contact-heading'>

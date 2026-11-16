@@ -64,7 +64,7 @@ export const homeContent: Record<Language, HomeContent> = {
     publicProject: 'TallyNorth, mi aplicación de finanzas personales. Next.js, TypeScript, FastAPI y PostgreSQL.',
     publicProjectLink: 'Ver proyecto y repositorio',
     contactTitle: '¿Trabajamos juntos?',
-    contactText: 'Si te interesa lo que hago, hablemos.',
+    contactText: '¿Tenés un proyecto en mente o buscás sumar a alguien a tu equipo? Coordinemos una charla para conocernos y conversar sobre los desafíos y objetivos de tu equipo.',
     caseContext: 'Qué había que resolver', caseRole: 'Mi contribución', caseDecisions: 'Una decisión clave', caseQuality: 'Cómo lo validé', caseResults: 'Resultado y estado', caseLimits: 'Límites y próximos pasos', caseMore: 'Profundizar en lo técnico', nextCase: 'Siguiente caso',
     conceptual: 'Esquema conceptual recreado · Sin datos reales',
   },

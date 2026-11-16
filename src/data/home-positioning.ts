@@ -16,12 +16,10 @@ type HomePositioning = {
   erpTitle: string;
   erpIntro: string;
   erpRole: string;
-  erpFlow: { title: string; detail: string; output: string }[];
-  erpFlowTitle: string;
-  erpCaption: string;
-  evidence: { slug: CaseSlug; label: string; title: string; text: string; status: string; link: string }[];
-  otherLabel: string;
-  otherWork: { slug: CaseSlug; title: string; text: string }[];
+  casesTitle: string;
+  casesIntro: string;
+  repositoryLabel: string;
+  cases: { slug: CaseSlug; label: string; title: string; text: string; proof: string; skills: string[]; status: string; link: string; repository?: string }[];
   experienceTitle: string;
   contactText: string;
 };
@@ -43,28 +41,37 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodIntro: 'Trabajo con el cliente para entender el negocio y definir la solución. Diseño la arquitectura, preparo el contexto y coordino agentes a lo largo del desarrollo. Reviso su trabajo, resuelvo lo que requiere mi intervención y respondo por el resultado completo.',
     methodLink: 'Cómo desarrollo software en la era de la IA',
     factory: { label: 'Mi herramienta de desarrollo', title: 'Desarrollo mi propia software factory.', text: 'La adapto a los procesos y convenciones de la empresa para coordinar agentes desde los tickets hasta la implementación, la revisión y las pruebas. Forma parte de mi manera de trabajar en distintos proyectos y sistemas.', link: 'Cómo funciona mi software factory' },
-    erpLabel: 'Trabajo profesional · Serfe',
-    erpTitle: 'Software para\nla industria láctea.',
-    erpIntro: 'A través de Serfe, desarrollo y evoluciono un ERP para una empresa láctea productora de quesos. Es un conjunto de aplicaciones que conectan producción, trazabilidad por lotes, inventario, expedición y gestión comercial.',
-    erpRole: 'Soy responsable del desarrollo completo de las soluciones que llevo adelante: análisis de reglas de negocio, diseño de datos e interfaces, implementación, pruebas y entrega.',
-    erpFlowTitle: 'Procesos conectados entre aplicaciones',
-    erpFlow: [
-      { title: 'Producción', detail: 'Qué se fabrica, con qué insumos y a qué lote pertenece.', output: 'Órdenes · Insumos · Lotes' },
-      { title: 'Inventario', detail: 'Qué existencias hay y cómo cambian con cada movimiento.', output: 'Stock · Movimientos · Trazabilidad' },
-      { title: 'Expedición', detail: 'Cómo preparar cada pedido y comprobar lo que sale.', output: 'Picking · Lotes · Entregas' },
-    ],
-    erpCaption: 'Una misma operación atraviesa varias aplicaciones: una producción modifica existencias y una entrega necesita validar el stock por lote.',
-    evidence: [
-      { slug: 'industrial-traceability', label: '01 / Evolución del ERP', title: 'Conectar producción, lotes y stock.', text: 'Analizo las reglas con el cliente, diseño e implemento cambios y preparo pruebas de integración para comprobar sus efectos sobre los datos.', status: 'Entregas por etapas · Activación integral en curso', link: 'Ver decisiones y pruebas de Trazabilidad' },
-    ],
-    otherLabel: 'Más experiencia para explorar',
-    otherWork: [
-      { slug: 'erp-commercial-modernization', title: 'Modernización comercial', text: 'Integración de React con el ERP y evolución de flujos móviles. Primera versión en uso.' },
-      { slug: 'financial-workflows', title: 'Sistemas financieros', text: 'Módulos Laravel con reglas, permisos y transacciones. Trabajo profesional en Cipax.' },
-      { slug: 'tallynorth', title: 'TallyNorth · Proyecto propio', text: 'Finanzas personales con Next.js, TypeScript, FastAPI y PostgreSQL. Caso y repositorio público.' },
+    erpLabel: 'Trabajo profesional',
+    erpTitle: 'Desarrollo de\npunta a punta.',
+    erpIntro: 'Actualmente, a través de Serfe, desarrollo y evoluciono un ERP de varias aplicaciones para una empresa láctea productora de quesos. El sistema conecta la operación industrial, la logística y la gestión comercial.',
+    erpRole: 'Trabajo directamente con el cliente para aclarar necesidades y proponer soluciones. Llevo adelante el análisis, el diseño de datos e interfaces, la implementación y las pruebas; organizo las entregas y acompaño la evolución de lo desarrollado.',
+    casesTitle: 'Casos de experiencia.',
+    casesIntro: 'Ejemplos concretos de los problemas que resuelvo, las decisiones que tomo y las habilidades que pongo en práctica.',
+    repositoryLabel: 'Ver código',
+    cases: [
+      { slug: 'industrial-traceability', label: 'ERP industrial · Serfe', title: 'Producción, lotes y stock conectados.',
+        text: 'Retomé una iniciativa de trazabilidad y organicé su evolución por etapas con el cliente.',
+        proof: 'Vinculé cada producción con su versión de receta y desarrollé flujos con pruebas de integración sobre movimientos y saldos.',
+        skills: ['Modelado de datos', 'Reglas de negocio', 'Testing'],
+        status: 'Entregas por etapas · Activación integral pendiente', link: 'Ver decisiones y pruebas' },
+      { slug: 'erp-commercial-modernization', label: 'Dashboards de ventas · Serfe', title: 'De datos del ERP a información comercial.',
+        text: 'Integré un prototipo React al ERP existente, con datos reales, autenticación y permisos.',
+        proof: 'Trasladé cálculos a PHP y SQL para evitar cargar todo el detalle, y resolví diferencias entre reportes con pruebas de regresión.',
+        skills: ['Integración React / PHP', 'SQL', 'Diagnóstico'],
+        status: 'Primera versión en uso', link: 'Ver integración y decisiones' },
+      { slug: 'financial-workflows', label: 'Plataformas Laravel · Cipax', title: 'Reglas y módulos para distintos negocios.',
+        text: 'Desarrollé módulos completos en plataformas de gestión financiera, eventos y acompañamiento comunitario.',
+        proof: 'Implementé operaciones financieras con transacciones y permisos, y un timeline con IA, caché y revisión humana.',
+        skills: ['Desarrollo full stack', 'Integración de IA', 'Consistencia de datos'],
+        status: 'Experiencia profesional · 2024–2025', link: 'Ver mi trabajo en Cipax' },
+      { slug: 'tallynorth', label: 'TallyNorth · Producto propio', title: 'Ver hoy lo que viene ma?ana.',
+        text: 'Diseñé y desarrollé una aplicación con Next.js, TypeScript, FastAPI y PostgreSQL.',
+        proof: 'Modelé cuotas y vencimientos, proyección de flujo de caja y patrimonio multimoneda, con datos aislados por usuario.',
+        skills: ['Diseño de producto', 'API y frontend', 'Lógica financiera'],
+        status: 'Aplicación funcional · Beta', link: 'Explorar TallyNorth', repository: 'https://github.com/CatrielBartezaghi/TallyNorth' },
     ],
     experienceTitle: 'Experiencia en\nsistemas de negocio.',
-    contactText: 'Si te interesa lo que hago, hablemos.',
+    contactText: '¿Tenés un proyecto en mente o buscás sumar a alguien a tu equipo? Coordinemos una charla para conocernos y conversar sobre los desafíos y objetivos de tu equipo.',
   },
   en: {
     headline: ['From business problems', 'to working software.'],
@@ -82,25 +89,34 @@ export const homePositioning: Record<Language, HomePositioning> = {
     methodIntro: 'I work with clients to understand the business and define the solution. I design the architecture, prepare context and coordinate agents throughout development. I review their work, handle what needs my intervention and take responsibility for the complete result.',
     methodLink: 'How I develop software in the AI era',
     factory: { label: 'My development tooling', title: 'I build my own software factory.', text: 'I tailor it to the company’s processes and conventions to coordinate agents from tickets through implementation, review and testing. It is part of how I work across different projects and systems.', link: 'How my software factory works' },
-    erpLabel: 'Professional work · Serfe',
-    erpTitle: 'Software for\nthe dairy industry.',
-    erpIntro: 'Through Serfe, I develop and evolve an ERP for a dairy and cheese manufacturer. It is a set of applications connecting production, batch traceability, inventory, dispatch and commercial operations.',
-    erpRole: 'I own the full development of the solutions I lead: business rules, data and interface design, implementation, testing and delivery.',
-    erpFlowTitle: 'Processes connected across applications',
-    erpFlow: [
-      { title: 'Production', detail: 'What is made, which materials it uses and which batch it belongs to.', output: 'Orders · Materials · Batches' },
-      { title: 'Inventory', detail: 'What is in stock and how each movement changes it.', output: 'Stock · Movements · Traceability' },
-      { title: 'Dispatch', detail: 'How each order is prepared and checked before it leaves.', output: 'Picking · Batches · Deliveries' },
-    ],
-    erpCaption: 'A single operation spans several applications: production changes inventory, and a delivery needs stock checks by batch.',
-    evidence: [
-      { slug: 'industrial-traceability', label: '01 / Evolving the ERP', title: 'Connect production, batches and inventory.', text: 'I clarify rules with the client, design and implement changes, and prepare integration tests to verify their effects on data.', status: 'Staged delivery · Full operational rollout in progress', link: 'Explore Traceability decisions and tests' },
-    ],
-    otherLabel: 'More experience to explore',
-    otherWork: [
-      { slug: 'erp-commercial-modernization', title: 'Commercial modernization', text: 'React integration with the ERP and mobile workflow improvements. First version in use.' },
-      { slug: 'financial-workflows', title: 'Financial systems', text: 'Laravel modules with business rules, permissions and transactions. Professional work at Cipax.' },
-      { slug: 'tallynorth', title: 'TallyNorth · Personal project', text: 'Personal finance with Next.js, TypeScript, FastAPI and PostgreSQL. Case study and public repository.' },
+    erpLabel: 'Professional work',
+    erpTitle: 'End-to-end\nsoftware development.',
+    erpIntro: 'Through Serfe, I currently develop and evolve a multi-application ERP for a dairy and cheese manufacturer. The system connects industrial operations, logistics and commercial management.',
+    erpRole: 'I work directly with the client to clarify needs and propose solutions. I handle analysis, data and interface design, implementation and testing; I organize deliveries and help the software evolve.',
+    casesTitle: 'Experience in practice.',
+    casesIntro: 'Concrete examples of the problems I solve, the decisions I make and the skills I put into practice.',
+    repositoryLabel: 'View code',
+    cases: [
+      { slug: 'industrial-traceability', label: 'Industrial ERP · Serfe', title: 'Every batch has a history.',
+        text: 'Took over an existing traceability initiative and organized its evolution into stages with the client.',
+        proof: 'Linked each production run to its recipe version and built workflows with integration tests for movements and balances.',
+        skills: ['Data modeling', 'Business rules', 'Testing'],
+        status: 'Staged delivery · Full rollout pending', link: 'Explore decisions and tests' },
+      { slug: 'erp-commercial-modernization', label: 'Sales dashboards · Serfe', title: 'From data to decisions.',
+        text: 'Integrated a React prototype into the existing ERP with real data, authentication and permissions.',
+        proof: 'Moved calculations into PHP and SQL to avoid loading all the detail, and resolved reporting discrepancies with regression tests.',
+        skills: ['React / PHP integration', 'SQL', 'Diagnostics'],
+        status: 'First version in use', link: 'Explore integration and decisions' },
+      { slug: 'financial-workflows', label: 'Laravel platforms · Cipax', title: 'Different businesses. Complete solutions.',
+        text: 'Built complete modules for financial management, events and community support platforms.',
+        proof: 'Implemented financial operations with transactions and permissions, and an AI-assisted timeline with caching and human review.',
+        skills: ['Full-stack development', 'AI integration', 'Data consistency'],
+        status: 'Professional experience · 2024–2025', link: 'Explore my work at Cipax' },
+      { slug: 'tallynorth', label: 'TallyNorth · Personal product', title: 'See tomorrow?s finances today.',
+        text: 'Designed and developed an application with Next.js, TypeScript, FastAPI and PostgreSQL.',
+        proof: 'Modeled installments and due dates, cash-flow projections and multi-currency assets, with data isolated per user.',
+        skills: ['Product design', 'API and frontend', 'Financial logic'],
+        status: 'Functional application · Beta', link: 'Explore TallyNorth', repository: 'https://github.com/CatrielBartezaghi/TallyNorth' },
     ],
     experienceTitle: 'Experience in\nbusiness systems.',
     contactText: 'Interested in what I do? Let’s talk.',

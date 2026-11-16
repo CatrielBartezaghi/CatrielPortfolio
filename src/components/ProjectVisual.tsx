@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight, Check, GitBranch, RotateCcw } from 'lucide-react';
+import { ArrowRight, Check, GitBranch } from 'lucide-react';
+import { FactoryFlow } from '@/components/method/FactoryFlow';
 import type { DiagramType, Language } from '@/data/portfolio';
 
 export function ProjectVisual({ type, language }: { type: DiagramType; language: Language }) {
@@ -14,16 +15,7 @@ export function ProjectVisual({ type, language }: { type: DiagramType; language:
       <div className='recipe-later'><span>v.02</span><span>{es ? 'La receta cambia. La historia permanece.' : 'The recipe changes. The history stays.'}</span></div>
     </div>
   );
-  if (type === 'factory') return (
-    <div className='project-visual visual-factory'>
-      <div className='visual-topline'><span>Factory / {es ? 'Control de entrega' : 'Delivery control'}</span><RotateCcw size={15} aria-hidden='true' /></div>
-      <div className='factory-stages'>
-        {[es ? 'Contexto' : 'Context', es ? 'Implementación' : 'Implementation', es ? 'Revisión' : 'Review'].map((s, i) => <div key={s}><span>0{i + 1}</span><strong>{s}</strong><Check size={14} aria-hidden='true' /></div>)}
-        <div className='factory-gate'><span>04</span><strong>QA</strong><span>{es ? 'Verificar' : 'Verify'}</span></div>
-      </div>
-      <div className='factory-branch'><span><ArrowDown size={13} aria-hidden='true' />{es ? 'Corregir / detener' : 'Correct / stop'}</span><span>{es ? 'Integrar con evidencia' : 'Integrate with evidence'}<ArrowRight size={13} aria-hidden='true' /></span></div>
-    </div>
-  );
+  if (type === 'factory') return <FactoryFlow language={language} />;
   const finance = type === 'tallynorth' || type === 'finance' || type === 'cipax';
   const labels = finance ? (es ? ['Operaciones', 'Reglas & datos', 'Información útil'] : ['Operations', 'Rules & data', 'Useful information']) : (es ? ['Datos del ERP', 'PHP / SQL', 'React'] : ['ERP data', 'PHP / SQL', 'React']);
   return (
