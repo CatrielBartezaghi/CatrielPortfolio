@@ -23,7 +23,6 @@ export function FactoryPage({ language }: { language: Language }) {
           <div className='vc-meta'><span>{content.category}</span><span>{content.employer}</span></div>
           <h1>{content.title}</h1>
           <p className='vc-deck'>{content.summary}</p>
-          <div className='vc-status'><span className='vh-status'>{content.status}</span><p>{content.statusDate}</p></div>
         </header>
         <div className='factory-overview'>
           <div className='vc-reading'><section><h2>{es ? 'Del ticket a una entrega revisable' : 'From ticket to reviewable delivery'}</h2><p>{content.context}</p></section></div>
@@ -42,7 +41,7 @@ export function FactoryPage({ language }: { language: Language }) {
               <div>
                 <section><h2>{es ? 'Decisiones de diseño' : 'Design decisions'}</h2>{content.decisions.map((decision, index) => <div className='vc-decision' key={decision}><h3>{content.decisionTitles[index]}</h3><p>{decision}</p></div>)}</section>
                 <ReadingList title={copy.caseQuality} items={content.quality} />
-                <ReadingList title={es ? 'Evidencia de los pilotos' : 'Pilot evidence'} items={content.results} />
+                <ReadingList title={es ? 'Qué permite hacer' : 'What it enables'} items={content.results} />
                 <ReadingList title={portfolio.casePage.constraints} items={content.constraints} />
                 <ReadingList title={copy.caseLimits} items={content.tradeoffs} />
               </div>

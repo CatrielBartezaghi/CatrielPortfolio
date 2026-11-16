@@ -49,7 +49,7 @@ const es: MethodContent = {
     { id: 'decisions', label: 'Decisiones', title: 'Preguntar también es avanzar.', description: 'Cuestiono supuestos y comparo alternativas. Acuerdo las reglas de negocio con el cliente y tomo las decisiones técnicas con sus límites a la vista.', output: 'Decisiones con motivos' },
     { id: 'specification', label: 'Especificación', title: 'Definir antes de construir.', description: 'Diseño responsabilidades, contratos y comportamiento esperado. Defino criterios de aceptación y pruebas proporcionales al riesgo del cambio.', output: 'Una solución comprobable' },
     { id: 'tickets', label: 'Planificación', title: 'Trabajo acotado. Contexto completo.', description: 'Convierto la solución en tickets con alcance, dependencias y aceptación. Cada bloque entrega algo verificable; paralelizo cuando hay independencia real.', output: 'Entregas listas para desarrollar' },
-    { id: 'implementation', label: 'Desarrollo', title: 'IA con dirección técnica.', description: 'Desarrollo mi propia software factory para coordinar agentes que ejecutan tickets, implementan, prueban y preparan entregas en distintos sistemas. La adapto a los procesos, la metodología y las convenciones de la empresa. Dirijo la implementación, reviso los cambios e intervengo donde hace falta.', output: 'Un cambio que puedo revisar' },
+    { id: 'implementation', label: 'Desarrollo', title: 'IA con dirección técnica.', description: 'Coordino agentes con tickets y contexto definidos. Reviso el código, resuelvo las decisiones que requieren mi intervención y mantengo la implementación alineada con la arquitectura y las reglas del negocio.', output: 'Un cambio que puedo revisar' },
     { id: 'validation', label: 'Validación', title: 'La entrega se demuestra.', description: 'Contrasto el resultado con lo acordado, ejecuto pruebas y verifico el recorrido. Documento lo comprobado y lo pendiente; incorporo lo aprendido al proyecto.', output: 'Evidencia y estado de entrega' },
   ],
   context: {
@@ -74,7 +74,7 @@ const es: MethodContent = {
     erp: 'Trazabilidad industrial', erpText: 'Del análisis de la operación al desarrollo y la validación en un ERP. Entregas por etapas; activación integral en curso.',
     contact: 'Hablemos de tu próximo desafío', resume: 'Consultar mi CV',
   },
-  factory: { label: 'Herramienta propia · Beta', title: 'Mi software factory dentro del proceso.', text: 'Desarrollo una herramienta que conecta los tickets preparados con la implementación, la revisión y las pruebas con agentes. La alineo con los flujos y las convenciones de la empresa para trabajar en distintos proyectos y sistemas. Yo defino el contexto, tomo las decisiones y valido lo que se entrega.', link: 'Cómo funciona mi software factory' },
+  factory: { label: 'Herramienta propia de desarrollo', title: 'Mi software factory dentro del proceso.', text: 'Desarrollo una herramienta que conecta los tickets preparados con la implementación, la revisión y las pruebas con agentes. La alineo con los flujos y las convenciones de la empresa para trabajar en distintos proyectos y sistemas. Yo defino el contexto, tomo las decisiones y valido lo que se entrega.', link: 'Cómo funciona mi software factory' },
 };
 
 const en: MethodContent = {
@@ -97,7 +97,7 @@ const en: MethodContent = {
     { id: 'decisions', label: 'Decisions', title: 'Questions move work forward.', description: 'I challenge assumptions and compare alternatives. I agree business rules with the client and make engineering decisions with their constraints in view.', output: 'Decisions with reasons' },
     { id: 'specification', label: 'Specification', title: 'Define before building.', description: 'I design responsibilities, contracts and expected behaviour. I define acceptance criteria and checks proportionate to the risk of the change.', output: 'A solution I can verify' },
     { id: 'tickets', label: 'Planning', title: 'Bounded work. Complete context.', description: 'I turn the solution into tickets with scope, dependencies and acceptance criteria. Each delivers something verifiable; I parallelise genuinely independent work.', output: 'Deliveries ready to build' },
-    { id: 'implementation', label: 'Development', title: 'AI with engineering direction.', description: 'I build my own software factory to coordinate agents that execute tickets, implement, test and prepare deliveries across different systems. I tailor it to the company’s processes, methodology and conventions. I direct implementation, review changes and step in where needed.', output: 'A reviewable change' },
+    { id: 'implementation', label: 'Development', title: 'AI with engineering direction.', description: 'I coordinate agents with scoped tickets and context. I review code, handle decisions that need my intervention and keep implementation aligned with the architecture and business rules.', output: 'A reviewable change' },
     { id: 'validation', label: 'Validation', title: 'Delivery needs evidence.', description: 'I check the result against the agreement, run tests and verify the user journey. I record what is verified and pending, and feed the learning back into the project.', output: 'Evidence and delivery status' },
   ],
   context: {
@@ -122,7 +122,7 @@ const en: MethodContent = {
     erp: 'Industrial traceability', erpText: 'From understanding operations to development and validation in an ERP. Staged deliveries; full activation in progress.',
     contact: 'Let’s discuss your next challenge', resume: 'View my CV',
   },
-  factory: { label: 'My own tooling · Beta', title: 'My software factory within the process.', text: 'I build a tool that connects prepared tickets with agent implementation, review and testing. I align it with the company’s workflows and conventions to work across different projects and systems. I define the context, make decisions and validate what is delivered.', link: 'How my software factory works' },
+  factory: { label: 'My own development tooling', title: 'My software factory within the process.', text: 'I build a tool that connects prepared tickets with agent implementation, review and testing. I align it with the company’s workflows and conventions to work across different projects and systems. I define the context, make decisions and validate what is delivered.', link: 'How my software factory works' },
 };
 
 export const methodContent: Record<Language, MethodContent> = { es, en };

@@ -62,7 +62,7 @@ export const contentEn: PortfolioData = {
       ]
     },
     {
-      "year": "Jan 2024 — Apr 2025",
+      "year": "Dec 2023 — Apr 2025",
       "role": "Full Stack Developer",
       "company": "Cipax",
       "companyUrl": "https://cipax.dev/",

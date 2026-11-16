@@ -1,9 +1,8 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Code2, FileText, GitBranch, ScanSearch, ShieldCheck, Undo2 } from 'lucide-react';
+import { ArrowRight, Code2, FileText, GitBranch, ScanSearch, ShieldCheck, Undo2 } from 'lucide-react';
 import AnimatedContent from '@/components/react-bits/AnimatedContent';
-import SpotlightCard from '@/components/react-bits/SpotlightCard';
 import { factoryFlow } from '@/data/factory-flow';
 import type { Language } from '@/data/portfolio';
 import './factory-flow.css';
@@ -33,17 +32,12 @@ export function FactoryFlow({ language }: { language: Language }) {
 
   return (
     <div className='factory-flow'>
-      <div className='factory-flow-heading'>
-        <span><GitBranch size={16} aria-hidden='true' />Factory / {es ? 'De la definición a la entrega' : 'From definition to delivery'}</span>
-        <span>{es ? 'Explorá cada etapa' : 'Explore each stage'}<ArrowUpRight size={14} aria-hidden='true' /></span>
-      </div>
-
       <AnimatedContent distance={22} duration={0.65} stagger={0.08} className='factory-flow-stages' role='tablist' aria-label={es ? 'Etapas de la factory' : 'Factory stages'}>
         {stages.map((stage, index) => {
           const Icon = stageIcons[index];
           const active = selected === index;
           return (
-            <SpotlightCard key={stage.label} className={`factory-flow-card${active ? ' is-selected' : ''}`} spotlightColor='#a9c7df' intensity={0.12} borderGlow={0.4} spotlightSize={240} proximity={30} flare={false}>
+            <div key={stage.label} className={`factory-flow-card${active ? ' is-selected' : ''}`}>
               <button
                 ref={element => { tabs.current[index] = element; }}
                 type='button'
@@ -55,12 +49,12 @@ export function FactoryFlow({ language }: { language: Language }) {
                 onClick={() => setSelected(index)}
                 onKeyDown={event => navigate(event, index)}
               >
-                <span className='factory-flow-card-top'><Icon size={22} strokeWidth={1.4} aria-hidden='true' /><ArrowUpRight size={16} aria-hidden='true' /></span>
+                <span className='factory-flow-card-top'><Icon size={22} strokeWidth={1.4} aria-hidden='true' /></span>
                 <strong>{stage.label}</strong>
                 <span className='factory-flow-card-summary'>{stage.summary}</span>
                 <span className='factory-flow-card-line' aria-hidden='true' />
               </button>
-            </SpotlightCard>
+            </div>
           );
         })}
       </AnimatedContent>
@@ -92,7 +86,7 @@ export function FactoryFlow({ language }: { language: Language }) {
       ))}
 
       <div className='factory-flow-outcomes'>
-        <div className='factory-flow-outcomes-heading'><span /><span>{es ? 'Después de validar' : 'After validation'}</span><span /></div>
+        <div className='factory-flow-outcomes-heading'>{es ? 'Después de validar' : 'After validation'}</div>
         <div className='factory-flow-outcome-grid'>
           <div className='factory-flow-outcome'><Undo2 size={19} aria-hidden='true' /><div><strong>{es ? 'Si hay hallazgos, volver a corregir.' : 'If there are findings, return to corrections.'}</strong><p>{es ? 'Conservar la evidencia y repetir los controles necesarios. Un bloqueo detiene la integración.' : 'Preserve evidence and repeat the necessary checks. A blocker stops integration.'}</p></div></div>
           <div className='factory-flow-outcome factory-flow-outcome-ready'><GitBranch size={19} aria-hidden='true' /><div><strong>{es ? 'Con evidencia y validación, integrar.' : 'With evidence and validation, integrate.'}</strong><p>{es ? 'Reunir los resultados de la versión evaluada. La decisión final queda bajo mi responsabilidad.' : 'Gather results for the evaluated revision. The final decision remains my responsibility.'}</p></div></div>

@@ -25,11 +25,11 @@ export function GET() {
       copy.contactText,
       '',
       `- [${data.meta.title}](${siteUrl}/${language}): ${data.meta.description}`,
-      `- [${method.title}](${siteUrl}/${language}/how-i-work): ${method.subtitle}`,
-      `- [${factory.title}](${siteUrl}/${language}/how-i-work/factory): ${factory.description}`,
-      `- [${language === 'es' ? 'CV' : 'Resume'}](${siteUrl}/${language}/resume)`,
+      `- [${method.title}](${siteUrl}/${language}#capabilities): ${method.subtitle}`,
+      `- [${factory.title}](${siteUrl}/${language}#factory): ${factory.description}`,
+      `- [${language === 'es' ? 'CV' : 'Resume'}](${siteUrl}/${language}#experience)`,
       '',
-      ...data.caseStudies.map(project => `- [${project.title}](${siteUrl}/${language}/work/${project.slug}): ${project.description} ${project.status ?? ''}`),
+      ...data.caseStudies.map(project => `- [${project.title}](${siteUrl}/${language}#${project.slug}): ${project.description} ${project.status ?? ''}`),
     ].join('\n');
   });
 

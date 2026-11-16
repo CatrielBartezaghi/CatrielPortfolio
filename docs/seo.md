@@ -31,7 +31,7 @@ El contenido describe trabajo profesional, servicios para proyectos específicos
 - `src/data/portfolio-es.ts` y `portfolio-en.ts`: título y descripción principales, identidad profesional y experiencia.
 - `src/data/home-positioning.ts`: presentación, contexto lácteo y orientación profesional visibles.
 - `src/data/cases-selected.ts`: evidencia del ERP, sistemas comerciales y herramientas con IA. Conservar los estados de cada iniciativa y los límites de atribución.
-- `src/data/resume.ts`: resumen del CV web. Los PDF de `public/` son archivos independientes y no se regeneran con estos datos.
+- `src/data/resume.ts`: contenido bilingüe del CV. `npm run cv:build` genera sus HTML y PDF de una página en `public/`; `npm run cv:check` comprueba extensión y sincronización.
 - `src/lib/seo.ts`: dominio canónico, metadata por página, idiomas alternativos y JSON-LD. `x-default` apunta a inglés, coherente con la redirección existente de `/` a `/en`.
 - `src/components/StructuredData.tsx`: serialización segura de JSON-LD en el HTML del servidor.
 - Portada: `Person`, `ProfilePage` y `WebSite`, con enlaces a los perfiles públicos. Páginas interiores: `WebPage` y `BreadcrumbList`.

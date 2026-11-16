@@ -1,0 +1,143 @@
+.home-process {
+  padding-bottom: 32px;
+}
+
+.home-factory {
+  padding-block: 56px;
+}
+
+.home-factory-intro {
+  max-width: 960px;
+  margin-block: 24px 40px;
+}
+
+.home-factory h2 {
+  max-width: 900px;
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 450;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.home-factory-intro p {
+  max-width: 76ch;
+  margin: 0;
+  color: var(--ed-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.home-details {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.home-details summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: 14px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.home-details summary:hover {
+  color: var(--ed-accent);
+}
+
+.home-details p,
+.home-details li {
+  max-width: 76ch;
+  color: var(--ed-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.home-details h3,
+.home-details h4 {
+  margin: 20px 0 10px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.home-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.home-details ul {
+  padding-left: 20px;
+}
+
+.home-details a {
+  margin-right: 24px;
+}
+
+.home-job-projects {
+  margin-top: 24px;
+}
+
+.home-job-projects .home-details {
+  margin: 0;
+}
+
+.home-job-projects .home-details[open] {
+  padding-bottom: 20px;
+}
+
+.home-personal-project {
+  display: grid;
+  grid-template-columns: minmax(220px, .7fr) 1.3fr;
+  gap: 48px;
+  margin-block: 24px 40px;
+  padding-block: 36px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.home-personal-project h3 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 450;
+  letter-spacing: -.04em;
+}
+
+.home-personal-project .vh-eyebrow {
+  margin-bottom: 16px;
+  color: var(--ed-accent);
+}
+
+.home-personal-project p {
+  margin: 0 0 16px;
+  color: var(--ed-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.home-personal-project .home-project-status,
+.home-details .home-project-status {
+  color: var(--ed-subtle);
+  font-size: .875rem;
+}
+
+.hp-contact-content {
+  width: 100%;
+}
+
+[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 700px) {
+  .home-detail-grid,
+  .home-personal-project {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .home-factory-intro p,
+  .home-personal-project p {
+    font-size: 1rem;
+  }
+}
