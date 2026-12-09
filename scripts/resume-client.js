@@ -48,7 +48,14 @@
   };
 
   const updateStatus = () => {
-    const report = window.validateResumeLayout();
+    // Measure the print layout even when the reader is using the narrow screen layout.
+    sheet.classList.add('cv-measuring-a4');
+    let report;
+    try {
+      report = window.validateResumeLayout();
+    } finally {
+      sheet.classList.remove('cv-measuring-a4');
+    }
     status.dataset.valid = String(report.valid);
     status.textContent = report.valid
       ? (spanish ? 'A4 · Contenido dentro de una página' : 'A4 · Content fits on one page')
