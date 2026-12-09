@@ -13,6 +13,7 @@ export function GET() {
     const copy = homePositioning[language];
     const method = methodContent[language];
     const factory = factoryContent[language];
+    const resumePath = language === 'es' ? '/catriel-bartezaghi-resume-es.html' : '/catriel-bartezaghi-resume.html';
     return [
       `## ${language === 'es' ? 'Perfil y experiencia en español' : 'Profile and experience in English'}`,
       '',
@@ -27,9 +28,8 @@ export function GET() {
       `- [${data.meta.title}](${siteUrl}/${language}): ${data.meta.description}`,
       `- [${method.title}](${siteUrl}/${language}#capabilities): ${method.subtitle}`,
       `- [${factory.title}](${siteUrl}/${language}#factory): ${factory.description}`,
-      `- [${language === 'es' ? 'CV' : 'Resume'}](${siteUrl}/${language}#experience)`,
-      '',
-      ...data.caseStudies.map(project => `- [${project.title}](${siteUrl}/${language}#${project.slug}): ${project.description} ${project.status ?? ''}`),
+      `- [${data.nav.experience}](${siteUrl}/${language}#work)`,
+      `- [${data.actions.resume}](${siteUrl}${resumePath})`,
     ].join('\n');
   });
 
@@ -38,7 +38,7 @@ export function GET() {
     '',
     `> ${profile.meta.description}`,
     '',
-    'Bilingual personal portfolio (Spanish / English). Public profile, professional case studies, software development approach and resume.',
+    'Bilingual personal portfolio (Spanish / English). Public profile, professional experience, software development approach and resume.',
     '',
     ...sections,
     '',

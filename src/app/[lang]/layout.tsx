@@ -42,7 +42,10 @@ export default async function LanguageLayout({ children, params }: Readonly<{ ch
       <body className='editorial-site min-h-full bg-background text-text-primary selection:bg-primary-soft selection:text-primary'>
         <PortfolioBackground />
         <a className='skip-link' href='#main-content'>{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-        <Navbar data={data} language={lang} />
+        <Navbar
+          data={{ hero: { name: data.hero.name }, actions: data.actions, languageToggle: data.languageToggle, nav: data.nav }}
+          language={lang}
+        />
         <main id='main-content'>{children}</main>
         <Footer data={data} language={lang} />
       </body>

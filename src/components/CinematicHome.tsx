@@ -28,7 +28,6 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
   const method = methodContent[language];
   const factory = factoryContent[language];
   const es = language === 'es';
-  const personalProject = positioning.cases.find(item => item.slug === 'tallynorth');
   return (
     <div className='velox-home positioned-home editorial-home'>
       <section className='vh-hero' aria-labelledby='hero-heading'>
@@ -102,44 +101,10 @@ export function CinematicHome({ data, language }: { data: PortfolioData; languag
               <div className='job-body'>
                 <p className='vh-job-description'>{job.summary}</p>
                 <ul className='vh-job-highlights'>{job.bullets.map(text => <li key={text}>{text}</li>)}</ul>
-                <div className='home-job-projects'>
-                  {positioning.cases.filter(item => item.company === job.company).map(item => (
-                    <details className='home-details' id={item.slug} key={item.slug}>
-                      <summary>{item.label}</summary>
-                      <p>{item.text}</p>
-                      <p>{item.proof}</p>
-                      <p className='home-project-status'>{item.status}</p>
-                      {data.caseStudies.filter(project => project.slug === item.slug).map(project => (
-                        <div key={project.slug}>
-                          <div className='home-detail-grid'>
-                            {project.decisions.map((decision, index) => <div key={decision}><h4>{project.decisionTitles?.[index] ?? (es ? `Decisión ${index + 1}` : `Decision ${index + 1}`)}</h4><p>{decision}</p></div>)}
-                          </div>
-                          <h4>{es ? 'Validación' : 'Validation'}</h4>
-                          <ul>{project.quality.map(text => <li key={text}>{text}</li>)}</ul>
-                          {project.links.map(link => <a className='vh-text-link' key={link.href} href={link.href}>{link.label}<ArrowUpRight size={16} aria-hidden='true' /></a>)}
-                        </div>
-                      ))}
-                    </details>
-                  ))}
-                </div>
               </div>
             </article>
           ))}
         </div>
-        {personalProject && (
-          <article className='home-personal-project' id={personalProject.slug} aria-labelledby='personal-project-heading'>
-            <div>
-              <p className='vh-eyebrow'>{es ? 'Producto propio' : 'Personal product'}</p>
-              <h3 id='personal-project-heading'>TallyNorth</h3>
-              <p className='home-project-status'>{personalProject.status}</p>
-            </div>
-            <div>
-              <p>{personalProject.text}</p>
-              <p>{personalProject.proof}</p>
-              {personalProject.repository && <a className='vh-text-link' href={personalProject.repository} target='_blank' rel='noreferrer'>{positioning.repositoryLabel}<ArrowUpRight size={17} aria-hidden='true' /><span className='sr-only'>, {data.actions.openExternal}</span></a>}
-            </div>
-          </article>
-        )}
         <section className='hp-toolkit' aria-labelledby='toolkit-heading'>
           <h3 id='toolkit-heading' className='vh-eyebrow'>{positioning.stackLabel}</h3>
           <AnimatedContent className='hp-toolkit-grid' distance={18} duration={0.6} stagger={0.09} animateOpacity={false}>

@@ -37,11 +37,6 @@ const contact: ResumeLink[] = [
   { label: 'GitHub', text: 'github.com/catrielbartezaghi', href: 'https://github.com/catrielbartezaghi' },
 ];
 
-const projectLinks: ResumeLink[] = [
-  { label: 'Live beta', text: 'tally-north.vercel.app', href: 'https://tally-north.vercel.app/' },
-  { label: 'Repository', text: 'github.com/CatrielBartezaghi/TallyNorth', href: 'https://github.com/CatrielBartezaghi/TallyNorth' },
-];
-
 export const resumeContent: Record<Language, ResumeData> = {
   es: {
     language: 'es',
@@ -53,7 +48,7 @@ export const resumeContent: Record<Language, ResumeData> = {
       summary: 'Resumen profesional',
       skills: 'Habilidades técnicas',
       experience: 'Experiencia',
-      project: 'Proyectos destacados',
+      project: 'Proyecto destacado',
       education: 'Educación',
     },
     summary: 'Ingeniero en Informática y desarrollador full stack con foco backend. Trabajo desde el análisis con el cliente y el diseño de la solución hasta la implementación, las pruebas y la evolución de sistemas de negocio. Combino PHP, SQL y React con agentes de IA, criterio técnico y validación de las entregas.',
@@ -95,12 +90,6 @@ export const resumeContent: Record<Language, ResumeData> = {
         links: [],
         bullets: ['Diseño y desarrollo una herramienta que coordina tickets, implementación, revisión y pruebas con agentes. La adapto a los procesos de la empresa, con estado persistido y recuperación de ejecuciones. Validada en pilotos reales.'],
       },
-      {
-        name: 'TallyNorth',
-        status: 'Finanzas personales · Beta funcional',
-        links: projectLinks,
-        bullets: ['Diseñé y desarrollé una aplicación con Next.js, TypeScript, FastAPI y PostgreSQL para cuotas de tarjetas, gastos recurrentes, flujo de caja y patrimonio multimoneda, con autenticación JWT y datos aislados por usuario.'],
-      },
     ],
     education: {
       degree: 'Ingeniero en Informática',
@@ -124,7 +113,7 @@ export const resumeContent: Record<Language, ResumeData> = {
       summary: 'Professional summary',
       skills: 'Technical skills',
       experience: 'Experience',
-      project: 'Selected projects',
+      project: 'Selected project',
       education: 'Education',
     },
     summary: 'Informatics Engineer and backend-focused Full Stack Developer. I work across client analysis, solution design, implementation, testing and the evolution of business systems. I combine PHP, SQL and React with AI agents, engineering judgment and delivery validation.',
@@ -165,12 +154,6 @@ export const resumeContent: Record<Language, ResumeData> = {
         status: 'Own development tooling · Local beta',
         links: [],
         bullets: ['Design and build a tool coordinating tickets, implementation, review and testing with agents. Tailored to company processes, with persisted state and execution recovery. Validated through real pilots.'],
-      },
-      {
-        name: 'TallyNorth',
-        status: 'Personal finance · Functional beta',
-        links: projectLinks,
-        bullets: ['Designed and built a Next.js, TypeScript, FastAPI and PostgreSQL application for card installments, recurring expenses, cash flow and multi-currency net worth, with JWT authentication and per-user data isolation.'],
       },
     ],
     education: {

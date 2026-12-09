@@ -1,6 +1,6 @@
 # Catriel Bartezaghi — Portfolio
 
-Portfolio bilingüe ES/EN para presentar servicios de desarrollo a medida y experiencia en Software Engineering, Full Stack y Backend. La portada conecta el problema del cliente con una entrega validada; la experiencia industrial, los casos, Factory y TallyNorth respaldan esa propuesta.
+Portfolio bilingüe ES/EN para presentar servicios de desarrollo a medida y experiencia en Software Engineering, Full Stack y Backend. La portada presenta la experiencia profesional, el método de trabajo y la software factory.
 
 ## Desarrollo
 
@@ -23,7 +23,7 @@ Abrir [la versión en español](http://localhost:3000/es) o [la versión en ingl
 
 La referencia de composición y movimiento es [Velox](https://github.com/sadeniemela/velox): títulos grandes, entrada de texto, sección fijada y desplazamiento lateral de cards con scroll vertical. El contenido profesional es propio; los diagramas son conceptuales y no exponen datos operativos.
 
-Las rutas de los cinco casos se conservan en ambos idiomas. Los HTML y PDF del CV se generan con `npm run cv:build` a partir de `src/data/resume.ts`. El flujo de edición y validación de una página está en [docs/cv.md](docs/cv.md).
+Los cuatro casos conservan sus páginas en ambos idiomas. La software factory se presenta en la portada. Los HTML y PDF del CV se generan con `npm run cv:build` a partir de `src/data/resume.ts`. El flujo de edición y validación de una página está en [docs/cv.md](docs/cv.md).
 
 ## SEO y descubrimiento
 

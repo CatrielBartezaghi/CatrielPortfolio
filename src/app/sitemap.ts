@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { languages } from '@/data/portfolio';
+import { caseSlugs, languages } from '@/data/portfolio';
 import { localizedAlternates, siteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,5 +10,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: { languages: localizedAlternates() },
   }));
 
-  return homeRoutes;
+  const caseRoutes: MetadataRoute.Sitemap = languages.flatMap((language) =>
+    caseSlugs.map((slug) => ({
+      url: `${siteUrl}/${language}/work/${slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      alternates: { languages: localizedAlternates(`/work/${slug}`) },
+    })),
+  );
+
+  return [...homeRoutes, ...caseRoutes];
 }

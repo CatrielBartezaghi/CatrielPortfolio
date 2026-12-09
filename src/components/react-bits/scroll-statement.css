@@ -4,7 +4,7 @@
 .scroll-statement-text { margin:0; max-width:1100px; font-size:clamp(2rem,4.5vw,4.6rem); line-height:1.17; letter-spacing:-.045em; font-weight:400; text-wrap:pretty; }
 .scroll-statement-line { height:1px; background:var(--ed-rule); margin-top:28px; }
 .scroll-statement-line > span { display:block; height:100%; background:var(--ed-accent); transform:scaleX(0); transform-origin:left; }
-/* Keep the next section visible below the hero before its pinned animation starts. */
-.scroll-statement--pinned .scroll-statement-panel { height:calc(100svh - 76px); display:flex; align-items:flex-start; padding-block:64px; }
+/* Let the next section enter the viewport before the pinned panel releases. */
+.scroll-statement--pinned .scroll-statement-panel { padding-bottom:24px; }
 @media(max-width:600px) { .scroll-statement-panel { padding:48px 6vw; } .scroll-statement-label { margin-bottom:25px; } }
 @media print { .scroll-statement-panel { height:auto !important; padding-block:30px; } }

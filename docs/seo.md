@@ -20,7 +20,7 @@ Estas consultas son hipótesis basadas en la experiencia y el objetivo profesion
 | Combinar sector y tecnología | desarrollador PHP MySQL ERP lácteo; desarrollador React sistemas de ventas lácteas | `/es` y casos del ERP |
 | Evaluar conocimiento del negocio | desarrollador trazabilidad lotes producción quesos; software ERP inventario industria láctea | `/es/work/industrial-traceability` |
 | Evaluar software comercial | desarrollador ERP ventas PHP React; sistemas para vendedores empresa láctea | `/es/work/erp-commercial-modernization` |
-| Evaluar el trabajo con IA | ingeniero de software agentes de IA; software factory propia; desarrollador full stack con IA | `/es/how-i-work` y `/es/how-i-work/factory` |
+| Evaluar el trabajo con IA | ingeniero de software agentes de IA; software factory propia; desarrollador full stack con IA | `/es#capabilities` y `/es#factory` |
 | Buscar en inglés | dairy ERP software engineer; PHP developer dairy industry; dairy software engineer AI-assisted development | `/en` y casos en inglés |
 | Encontrar a la persona | Catriel Bartezaghi; Catriel Bartezaghi ERP; Catriel Bartezaghi CV | portada y CV en ambos idiomas |
 
@@ -35,7 +35,7 @@ El contenido describe trabajo profesional, servicios para proyectos específicos
 - `src/lib/seo.ts`: dominio canónico, metadata por página, idiomas alternativos y JSON-LD. `x-default` apunta a inglés, coherente con la redirección existente de `/` a `/en`.
 - `src/components/StructuredData.tsx`: serialización segura de JSON-LD en el HTML del servidor.
 - Portada: `Person`, `ProfilePage` y `WebSite`, con enlaces a los perfiles públicos. Páginas interiores: `WebPage` y `BreadcrumbList`.
-- `src/app/sitemap.ts`: las 16 páginas públicas en ambos idiomas, incluidos los CV, con sus alternativas lingüísticas. Sin fechas de actualización inventadas en cada build.
+- `src/app/sitemap.ts`: las dos portadas y las ocho páginas de casos, con sus alternativas lingüísticas. Sin fechas de actualización inventadas en cada build.
 - `src/app/robots.ts`: permite el rastreo público y anuncia el sitemap. La regla `User-agent: * / Allow: /` también permite OAI-SearchBot; no hace falta duplicarla para cada rastreador.
 - `src/app/llms.txt/route.ts`: resumen bilingüe y enlaces, generado únicamente a partir del contenido público. Es un complemento para lectores automáticos, sin promesa de indexación o posicionamiento.
 

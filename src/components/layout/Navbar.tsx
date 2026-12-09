@@ -7,7 +7,11 @@ import { Menu, X } from 'lucide-react';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import type { Language, PortfolioData } from '@/data/portfolio';
 
-export function Navbar({ data, language }: { data: PortfolioData; language: Language }) {
+type NavbarData = Pick<PortfolioData, 'actions' | 'languageToggle' | 'nav'> & {
+  hero: Pick<PortfolioData['hero'], 'name'>;
+};
+
+export function Navbar({ data, language }: { data: NavbarData; language: Language }) {
   const pathname = usePathname();
   const other = language === 'es' ? 'en' : 'es';
   const otherPath = pathname.replace(/^\/(es|en)(?=\/|$)/, `/${other}`);
